@@ -881,14 +881,14 @@ const CLIPS = {
    0.79
   ]
  },
- "The Gold Crown": {
-  "file": "dff41a6b6df8.mp3",
+ "The Big Drum": {
+  "file": "11e4bd6f7a04.mp3",
   "voice": "af_heart",
-  "seconds": 1.47,
+  "seconds": 1.2,
   "words": [
    0.0,
-   0.27,
-   0.74
+   0.26,
+   0.61
   ]
  },
  "World Tour": {
@@ -898,6 +898,435 @@ const CLIPS = {
   "words": [
    0.0,
    0.58
+  ]
+ },
+ "Oh no! Zib took the big drum!": {
+  "file": "133e0a553fc2.mp3",
+  "voice": "af_heart",
+  "seconds": 3.09,
+  "words": [
+   0.0,
+   0.38,
+   1.18,
+   1.55,
+   1.88,
+   2.05,
+   2.4
+  ]
+ },
+ "Big Drum": {
+  "file": "3079b99d377c.mp3",
+  "voice": "af_heart",
+  "seconds": 0.98,
+  "words": [
+   0.0,
+   0.39
+  ]
+ },
+ "I am sorry. Here is your drum!": {
+  "file": "32a8bb2da06f.mp3",
+  "voice": "am_puck",
+  "seconds": 2.73,
+  "words": [
+   0.0,
+   0.3,
+   0.55,
+   1.49,
+   1.77,
+   1.92,
+   2.12
+  ]
+ },
+ "Zib went to a hot place with pyramids.": {
+  "file": "d9f690ca2239.mp3",
+  "voice": "af_heart",
+  "seconds": 3.32,
+  "words": [
+   0.0,
+   0.58,
+   0.88,
+   1.05,
+   1.18,
+   1.6,
+   2.08,
+   2.35
+  ]
+ },
+ "It has a lot of sand.": {
+  "file": "f9322425d48f.mp3",
+  "voice": "am_puck",
+  "seconds": 1.64,
+  "words": [
+   0.0,
+   0.22,
+   0.47,
+   0.59,
+   0.82,
+   0.99
+  ]
+ },
+ "What are the pyramids made of?": {
+  "file": "9f111a1bac1e.mp3",
+  "voice": "af_heart",
+  "seconds": 2.36,
+  "words": [
+   0.0,
+   0.35,
+   0.55,
+   0.75,
+   1.57,
+   2.02
+  ]
+ },
+ "It is hard, like a rock.": {
+  "file": "d63a5da43078.mp3",
+  "voice": "am_puck",
+  "seconds": 1.97,
+  "words": [
+   0.0,
+   0.22,
+   0.47,
+   0.99,
+   1.17,
+   1.29
+  ]
+ },
+ "Who can walk a long way in the desert?": {
+  "file": "0e29490924f1.mp3",
+  "voice": "af_heart",
+  "seconds": 3.09,
+  "words": [
+   0.0,
+   0.38,
+   0.61,
+   0.96,
+   1.16,
+   1.68,
+   2.01,
+   2.16,
+   2.33
+  ]
+ },
+ "It has a hump.": {
+  "file": "cc562c3e993c.mp3",
+  "voice": "am_puck",
+  "seconds": 1.18,
+  "words": [
+   0.0,
+   0.22,
+   0.47,
+   0.6
+  ]
+ },
+ "Zib ran to a hot, wet forest.": {
+  "file": "d3595f884147.mp3",
+  "voice": "af_heart",
+  "seconds": 3.16,
+  "words": [
+   0.0,
+   0.53,
+   0.93,
+   1.15,
+   1.35,
+   2.0,
+   2.35
+  ]
+ },
+ "It has a lot of trees.": {
+  "file": "4c5e645af7b4.mp3",
+  "voice": "am_puck",
+  "seconds": 1.68,
+  "words": [
+   0.0,
+   0.25,
+   0.5,
+   0.62,
+   0.85,
+   0.97
+  ]
+ },
+ "Who lives up in the trees?": {
+  "file": "e853ef60a7d2.mp3",
+  "voice": "af_heart",
+  "seconds": 2.17,
+  "words": [
+   0.0,
+   0.38,
+   0.75,
+   1.0,
+   1.15,
+   1.33
+  ]
+ },
+ "It likes to climb.": {
+  "file": "dd70c6775807.mp3",
+  "voice": "am_puck",
+  "seconds": 1.42,
+  "words": [
+   0.0,
+   0.22,
+   0.52,
+   0.67
+  ]
+ },
+ "What falls a lot in the rainforest?": {
+  "file": "47c1b6b93f91.mp3",
+  "voice": "af_heart",
+  "seconds": 3.01,
+  "words": [
+   0.0,
+   0.44,
+   0.87,
+   1.02,
+   1.47,
+   1.62,
+   1.79
+  ]
+ },
+ "You need an umbrella.": {
+  "file": "73aa2c89753f.mp3",
+  "voice": "am_puck",
+  "seconds": 1.5,
+  "words": [
+   0.0,
+   0.24,
+   0.49,
+   0.59
+  ]
+ },
+ "Zib went to the coldest place on Earth.": {
+  "file": "e41bb9653e45.mp3",
+  "voice": "af_heart",
+  "seconds": 3.26,
+  "words": [
+   0.0,
+   0.6,
+   0.93,
+   1.08,
+   1.28,
+   1.98,
+   2.43,
+   2.68
+  ]
+ },
+ "It is white with snow.": {
+  "file": "8258b0054677.mp3",
+  "voice": "am_puck",
+  "seconds": 1.78,
+  "words": [
+   0.0,
+   0.22,
+   0.47,
+   0.87,
+   1.07
+  ]
+ },
+ "Who lives in Antarctica?": {
+  "file": "786e6816ea6c.mp3",
+  "voice": "af_heart",
+  "seconds": 2.26,
+  "words": [
+   0.0,
+   0.37,
+   0.8,
+   0.97
+  ]
+ },
+ "It is a bird that swims.": {
+  "file": "de01e7e4664b.mp3",
+  "voice": "am_puck",
+  "seconds": 1.95,
+  "words": [
+   0.0,
+   0.22,
+   0.39,
+   0.54,
+   0.97,
+   1.22
+  ]
+ },
+ "What covers Antarctica?": {
+  "file": "61ac39cd1702.mp3",
+  "voice": "af_heart",
+  "seconds": 2.24,
+  "words": [
+   0.0,
+   0.45,
+   1.0
+  ]
+ },
+ "It is very cold.": {
+  "file": "079b3b1d0204.mp3",
+  "voice": "am_puck",
+  "seconds": 1.59,
+  "words": [
+   0.0,
+   0.22,
+   0.44,
+   0.87
+  ]
+ },
+ "Zib ran on a very long wall.": {
+  "file": "3e5ffd077100.mp3",
+  "voice": "af_heart",
+  "seconds": 2.87,
+  "words": [
+   0.0,
+   0.54,
+   0.94,
+   1.14,
+   1.32,
+   1.79,
+   2.27
+  ]
+ },
+ "The wall goes up and down hills.": {
+  "file": "d39f3842400a.mp3",
+  "voice": "am_puck",
+  "seconds": 2.32,
+  "words": [
+   0.0,
+   0.24,
+   0.62,
+   0.92,
+   1.17,
+   1.29,
+   1.67
+  ]
+ },
+ "Who eats bamboo in China?": {
+  "file": "45cdeff39044.mp3",
+  "voice": "af_heart",
+  "seconds": 2.37,
+  "words": [
+   0.0,
+   0.35,
+   0.75,
+   1.4,
+   1.58
+  ]
+ },
+ "It is black and white.": {
+  "file": "da4e3f2315f8.mp3",
+  "voice": "am_puck",
+  "seconds": 1.62,
+  "words": [
+   0.0,
+   0.22,
+   0.47,
+   0.87,
+   1.02
+  ]
+ },
+ "What is the Great Wall made of?": {
+  "file": "fb5144d55423.mp3",
+  "voice": "af_heart",
+  "seconds": 2.41,
+  "words": [
+   0.0,
+   0.39,
+   0.59,
+   0.76,
+   1.26,
+   1.66,
+   2.06
+  ]
+ },
+ "It is hard and strong.": {
+  "file": "7126ffdfc8d4.mp3",
+  "voice": "am_puck",
+  "seconds": 1.91,
+  "words": [
+   0.0,
+   0.22,
+   0.47,
+   0.97,
+   1.12
+  ]
+ },
+ "Zib went to see the kangaroos.": {
+  "file": "8dc548bdaaa5.mp3",
+  "voice": "af_heart",
+  "seconds": 2.49,
+  "words": [
+   0.0,
+   0.55,
+   0.82,
+   1.0,
+   1.25,
+   1.42
+  ]
+ },
+ "They hop, hop, hop!": {
+  "file": "6f2fd162b869.mp3",
+  "voice": "am_puck",
+  "seconds": 1.75,
+  "words": [
+   0.0,
+   0.28,
+   0.75,
+   1.16
+  ]
+ },
+ "Where does a baby kangaroo ride?": {
+  "file": "ded2375fa7cb.mp3",
+  "voice": "af_heart",
+  "seconds": 2.66,
+  "words": [
+   0.0,
+   0.34,
+   0.59,
+   0.71,
+   1.29,
+   2.01
+  ]
+ },
+ "It is on its mom.": {
+  "file": "a79625a165d4.mp3",
+  "voice": "am_puck",
+  "seconds": 1.54,
+  "words": [
+   0.0,
+   0.22,
+   0.39,
+   0.59,
+   0.87
+  ]
+ },
+ "Who swims in the sea by Australia?": {
+  "file": "cf27768b2b91.mp3",
+  "voice": "af_heart",
+  "seconds": 3.11,
+  "words": [
+   0.0,
+   0.43,
+   0.98,
+   1.13,
+   1.35,
+   1.7,
+   2.03
+  ]
+ },
+ "It has a hard shell.": {
+  "file": "4633070b782c.mp3",
+  "voice": "am_puck",
+  "seconds": 1.61,
+  "words": [
+   0.0,
+   0.22,
+   0.47,
+   0.59,
+   1.09
+  ]
+ },
+ "The Gold Crown": {
+  "file": "dff41a6b6df8.mp3",
+  "voice": "af_heart",
+  "seconds": 1.47,
+  "words": [
+   0.0,
+   0.27,
+   0.74
   ]
  },
  "Oh no! Zib took the gold crown!": {
@@ -1310,6 +1739,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 1.12
  },
+ "word:baby": {
+  "file": "6108fcd3a6f9.mp3",
+  "voice": "af_heart",
+  "seconds": 0.78
+ },
  "word:back": {
   "file": "1c5a13e67fcf.mp3",
   "voice": "af_heart",
@@ -1319,6 +1753,11 @@ const CLIPS = {
   "file": "302a37807c23.mp3",
   "voice": "af_heart",
   "seconds": 0.65
+ },
+ "word:bamboo": {
+  "file": "1f2975de5058.mp3",
+  "voice": "af_heart",
+  "seconds": 0.86
  },
  "word:ben": {
   "file": "9261dbdfa1b2.mp3",
@@ -1334,6 +1773,11 @@ const CLIPS = {
   "file": "85fbe3316e98.mp3",
   "voice": "af_heart",
   "seconds": 0.71
+ },
+ "word:black": {
+  "file": "c58cd8454a0d.mp3",
+  "voice": "af_heart",
+  "seconds": 0.73
  },
  "word:blue": {
   "file": "dbda0507d36d.mp3",
@@ -1380,6 +1824,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.84
  },
+ "word:climb": {
+  "file": "4518473cd7ae.mp3",
+  "voice": "af_heart",
+  "seconds": 0.78
+ },
  "word:clock": {
   "file": "f05b4eb9c599.mp3",
   "voice": "af_heart",
@@ -1389,6 +1838,11 @@ const CLIPS = {
   "file": "11cce9760dd4.mp3",
   "voice": "af_heart",
   "seconds": 0.8
+ },
+ "word:coldest": {
+  "file": "7e5131a83896.mp3",
+  "voice": "af_heart",
+  "seconds": 0.99
  },
  "word:color": {
   "file": "2c309932ac3a.mp3",
@@ -1420,6 +1874,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.71
  },
+ "word:desert": {
+  "file": "41465879f481.mp3",
+  "voice": "af_heart",
+  "seconds": 0.82
+ },
  "word:detective": {
   "file": "09019662d1b8.mp3",
   "voice": "af_heart",
@@ -1440,6 +1899,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.87
  },
+ "word:down": {
+  "file": "3efe8c541753.mp3",
+  "voice": "af_heart",
+  "seconds": 0.7
+ },
  "word:driver": {
   "file": "19c361f0cdfd.mp3",
   "voice": "af_heart",
@@ -1449,6 +1913,11 @@ const CLIPS = {
   "file": "08d80f94939e.mp3",
   "voice": "af_heart",
   "seconds": 0.97
+ },
+ "word:drum": {
+  "file": "d5c441b8619a.mp3",
+  "voice": "af_heart",
+  "seconds": 0.75
  },
  "word:dry": {
   "file": "a9ab15dc9658.mp3",
@@ -1495,6 +1964,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.85
  },
+ "word:falls": {
+  "file": "20ed54c46cdd.mp3",
+  "voice": "af_heart",
+  "seconds": 0.88
+ },
  "word:feel": {
   "file": "814e066cf870.mp3",
   "voice": "af_heart",
@@ -1524,6 +1998,11 @@ const CLIPS = {
   "file": "d830ac21e80a.mp3",
   "voice": "af_heart",
   "seconds": 0.87
+ },
+ "word:forest": {
+  "file": "fb6b566fd5eb.mp3",
+  "voice": "af_heart",
+  "seconds": 0.9
  },
  "word:fox": {
   "file": "3e1bba9429a0.mp3",
@@ -1580,6 +2059,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.79
  },
+ "word:great": {
+  "file": "a5475472f024.mp3",
+  "voice": "af_heart",
+  "seconds": 0.81
+ },
  "word:green": {
   "file": "b0419e331390.mp3",
   "voice": "af_heart",
@@ -1625,6 +2109,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.62
  },
+ "word:hills": {
+  "file": "cecadb3e9569.mp3",
+  "voice": "af_heart",
+  "seconds": 0.77
+ },
  "word:hold": {
   "file": "77ddd4b41941.mp3",
   "voice": "af_heart",
@@ -1639,6 +2128,16 @@ const CLIPS = {
   "file": "dc3530f600b8.mp3",
   "voice": "af_heart",
   "seconds": 0.68
+ },
+ "word:hot": {
+  "file": "0af1b609d87e.mp3",
+  "voice": "af_heart",
+  "seconds": 0.71
+ },
+ "word:hump": {
+  "file": "95e580f767e3.mp3",
+  "voice": "af_heart",
+  "seconds": 0.64
  },
  "word:i": {
   "file": "a8810d0fbd42.mp3",
@@ -1670,6 +2169,21 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.5
  },
+ "word:its": {
+  "file": "2dfe6bc2a473.mp3",
+  "voice": "af_heart",
+  "seconds": 0.56
+ },
+ "word:kangaroo": {
+  "file": "4cb49c99177d.mp3",
+  "voice": "af_heart",
+  "seconds": 0.97
+ },
+ "word:kangaroos": {
+  "file": "0c91da004b52.mp3",
+  "voice": "af_heart",
+  "seconds": 1.09
+ },
  "word:leaves": {
   "file": "52458c1f2da9.mp3",
   "voice": "af_heart",
@@ -1689,6 +2203,11 @@ const CLIPS = {
   "file": "4015ac6608be.mp3",
   "voice": "af_heart",
   "seconds": 0.62
+ },
+ "word:likes": {
+  "file": "512377ae33e5.mp3",
+  "voice": "af_heart",
+  "seconds": 0.7
  },
  "word:lions": {
   "file": "2378c5d84873.mp3",
@@ -1720,6 +2239,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.62
  },
+ "word:lot": {
+  "file": "9f8b4374ea9d.mp3",
+  "voice": "af_heart",
+  "seconds": 0.72
+ },
  "word:made": {
   "file": "939e12d72cda.mp3",
   "voice": "af_heart",
@@ -1739,6 +2263,11 @@ const CLIPS = {
   "file": "23407bfd2676.mp3",
   "voice": "af_heart",
   "seconds": 0.74
+ },
+ "word:mom": {
+  "file": "52b4cff102d3.mp3",
+  "voice": "af_heart",
+  "seconds": 0.76
  },
  "word:moon": {
   "file": "233308ca7737.mp3",
@@ -1774,6 +2303,11 @@ const CLIPS = {
   "file": "7330ccb2d522.mp3",
   "voice": "af_heart",
   "seconds": 0.68
+ },
+ "word:need": {
+  "file": "b31179633ae0.mp3",
+  "voice": "af_heart",
+  "seconds": 0.71
  },
  "word:night": {
   "file": "d5ad670efc72.mp3",
@@ -1830,6 +2364,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.77
  },
+ "word:pyramids": {
+  "file": "ed28d32e177a.mp3",
+  "voice": "af_heart",
+  "seconds": 1.02
+ },
  "word:raccoon": {
   "file": "f6d8b55d065a.mp3",
   "voice": "af_heart",
@@ -1860,6 +2399,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.76
  },
+ "word:rock": {
+  "file": "2278a7cf9cac.mp3",
+  "voice": "af_heart",
+  "seconds": 0.73
+ },
  "word:rocky": {
   "file": "44e0e2270de7.mp3",
   "voice": "af_heart",
@@ -1879,6 +2423,11 @@ const CLIPS = {
   "file": "c9babcc32867.mp3",
   "voice": "af_heart",
   "seconds": 0.91
+ },
+ "word:sand": {
+  "file": "ae78cb7232d8.mp3",
+  "voice": "af_heart",
+  "seconds": 0.77
  },
  "word:saturn": {
   "file": "a61b9fe50781.mp3",
@@ -1900,6 +2449,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.65
  },
+ "word:shell": {
+  "file": "5b460b25235a.mp3",
+  "voice": "af_heart",
+  "seconds": 0.69
+ },
  "word:sky": {
   "file": "b0f73c856f75.mp3",
   "voice": "af_heart",
@@ -1909,6 +2463,11 @@ const CLIPS = {
   "file": "afbb4f0ef866.mp3",
   "voice": "af_heart",
   "seconds": 0.86
+ },
+ "word:snow": {
+  "file": "bd178f2a6f16.mp3",
+  "voice": "af_heart",
+  "seconds": 0.84
  },
  "word:sorry": {
   "file": "bee546da1fae.mp3",
@@ -1944,6 +2503,11 @@ const CLIPS = {
   "file": "0cb65b8627d5.mp3",
   "voice": "af_heart",
   "seconds": 0.76
+ },
+ "word:swims": {
+  "file": "10d73e0cf53b.mp3",
+  "voice": "af_heart",
+  "seconds": 0.91
  },
  "word:tall": {
   "file": "7dcf7c642fd7.mp3",
@@ -2035,6 +2599,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.73
  },
+ "word:umbrella": {
+  "file": "4d30f56f6c1d.mp3",
+  "voice": "af_heart",
+  "seconds": 0.95
+ },
  "word:up": {
   "file": "a4a2bfec88d2.mp3",
   "voice": "af_heart",
@@ -2060,6 +2629,21 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.81
  },
+ "word:walk": {
+  "file": "f25b2b5100fa.mp3",
+  "voice": "af_heart",
+  "seconds": 0.7
+ },
+ "word:wall": {
+  "file": "77ebc5b460b9.mp3",
+  "voice": "af_heart",
+  "seconds": 0.71
+ },
+ "word:way": {
+  "file": "07280c14a509.mp3",
+  "voice": "af_heart",
+  "seconds": 0.67
+ },
  "word:we": {
   "file": "356339237aeb.mp3",
   "voice": "af_heart",
@@ -2075,6 +2659,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.71
  },
+ "word:wet": {
+  "file": "e075d66f7f83.mp3",
+  "voice": "af_heart",
+  "seconds": 0.64
+ },
  "word:what": {
   "file": "a458f03ae971.mp3",
   "voice": "af_heart",
@@ -2089,6 +2678,11 @@ const CLIPS = {
   "file": "70a5f06b34b3.mp3",
   "voice": "af_heart",
   "seconds": 0.68
+ },
+ "word:white": {
+  "file": "ae9f64787512.mp3",
+  "voice": "af_heart",
+  "seconds": 0.71
  },
  "word:who": {
   "file": "97315b98d363.mp3",
