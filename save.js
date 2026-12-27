@@ -44,6 +44,11 @@ const Save = (() => {
     data,
     now() {
       try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) {}
+    },
+    // Back to a brand new game on this device
+    startFresh() {
+      Object.assign(data, clean({ ...fresh }));
+      this.now();
     }
   };
 })();

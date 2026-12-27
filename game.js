@@ -599,6 +599,36 @@
     Sound.win();
   }
 
+  /* ---------- For grown-ups: start fresh ---------- */
+
+  let holding;
+  const letGo = () => { clearTimeout(holding); $("grown-clear").classList.remove("held"); };
+  function sayGrown(title, text, back, canClear) {
+    $("grown-title").textContent = title;
+    $("grown-text").textContent = text;
+    $("grown-back").textContent = back;
+    $("grown-clear").style.display = canClear ? "" : "none";
+  }
+  $("grown-open").onclick = () => {
+    Sound.tap();
+    const many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+    sayGrown("Start fresh?", `This clears the stars, trophies, rank and garage parts on this device, and any case being played. ` +
+      `Now: ${many(save.stars, "star")} to spend, ${many(save.solved, "case")} solved. It cannot be undone.`, "Keep playing", true);
+    $("grown").classList.add("on");
+  };
+  $("grown-back").onclick = () => { Sound.tap(); letGo(); $("grown").classList.remove("on"); };
+  $("grown-clear").onpointerdown = () => {
+    letGo();
+    $("grown-clear").classList.add("held");
+    holding = setTimeout(() => {
+      letGo();
+      Save.startFresh();
+      paintBuddy();
+      sayGrown("All clear!", "The game is ready for a new detective.", "Done", false);
+    }, 3000);
+  };
+  ["onpointerup", "onpointercancel", "onpointerleave"].forEach(e => { $("grown-clear")[e] = letGo; });
+
   /* ---------- Sound, background, iPad behaviour ---------- */
 
   function drawMute() {
@@ -614,6 +644,7 @@
   }, true));
 
   function toBackground() {
+    letGo();
     pauseDrive();
     Voice.stop();
     Sound.suspend();

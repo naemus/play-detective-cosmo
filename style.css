@@ -68,6 +68,21 @@ svg { display: block; width: 100%; height: 100%; pointer-events: none; }
 .big-button.no { background: #d9485f; box-shadow: 0 9px 0 #97283b; }
 .menu-ask { width: 110px; height: 110px; }
 
+/* For grown-ups: clearing the stars and trophies takes a 3 second hold, so it cannot happen by accident */
+.grown-link {
+  position: absolute; right: calc(16px + env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom));
+  padding: 14px; color: #ffffffa6; font-size: 17px; font-weight: 600;
+}
+.grown-card { width: min(88vw, 520px); padding: 28px; border-radius: 28px; background: #fffaf0; color: var(--ink); text-align: center; animation: pop .3s; }
+.grown-card h2 { font-size: 30px; }
+.grown-card p { margin: 14px 0 24px; font-size: 20px; line-height: 1.45; font-weight: 500; }
+.grown-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.grown-button { position: relative; overflow: hidden; min-width: 170px; padding: 18px 22px; border-radius: 18px; background: #e3e6f5; color: var(--ink); font-size: 20px; font-weight: 700; }
+.grown-button.hold { background: #d9485f; color: #fff; }
+.grown-button.hold i { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #7d1f31; transform: scaleX(0); transform-origin: left; }
+.grown-button.hold.held i { transform: scaleX(1); transition: transform 3s linear; }
+.grown-button.hold span { position: relative; }
+
 /* Title */
 h1 { color: #fff; font-size: clamp(40px, 8vw, 88px); text-align: center; text-shadow: 0 6px 0 #0d0a33; }
 .chase { position: relative; width: min(82vw, 760px); height: min(34vh, 300px); }
