@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Detective Cosmo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1650">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=da3d00fe">
+</head>
+<body>
+  <main id="game">
+
+    <section class="screen" id="title">
+      <h1>Detective Cosmo</h1>
+      <div class="chase">
+        <div class="chase-car" id="title-car"></div>
+        <div class="chase-zib" data-art="zib"></div>
+      </div>
+      <div class="buttons">
+        <button class="big-button fix" aria-label="Garage" data-art="fix"></button>
+        <button class="big-button pulse" id="go" aria-label="Play" data-art="play"></button>
+        <button class="big-button medal" id="medal" aria-label="Trophy room"></button>
+      </div>
+    </section>
+
+    <section class="screen" id="pick">
+      <div class="says">
+        <div class="readable" id="pick-text"></div>
+        <button class="ear" id="pick-ear" aria-label="Read it" data-art="ear"></button>
+      </div>
+      <div class="buddies" id="buddies"></div>
+      <div class="pick-foot">
+        <div class="pick-car" id="pick-car"></div>
+        <button class="big-button fix" aria-label="Garage" data-art="fix"></button>
+        <button class="big-button" id="pick-go" aria-label="Go" data-art="play"></button>
+      </div>
+    </section>
+
+    <section class="screen" id="cases">
+      <div class="says">
+        <div class="readable" id="cases-text"></div>
+        <button class="ear" id="cases-ear" aria-label="Read it" data-art="ear"></button>
+      </div>
+      <div class="kinds" id="kinds"></div>
+      <div class="files">
+        <button class="turn" id="cases-prev" aria-label="Back" data-art="back"></button>
+        <div class="buddies" id="case-cards"></div>
+        <button class="turn next" id="cases-more" aria-label="More" data-art="back"></button>
+      </div>
+    </section>
+
+    <section class="screen" id="garage">
+      <div class="says">
+        <div class="readable" id="garage-text"></div>
+        <button class="ear" id="garage-ear" aria-label="Read it" data-art="ear"></button>
+      </div>
+      <div class="bench">
+        <div class="tabs" id="tabs">
+          <button class="tab" data-part="paint" aria-label="Paint"></button>
+          <button class="tab" data-part="wheels" aria-label="Wheels"></button>
+          <button class="tab" data-part="fire" aria-label="Boosters"></button>
+        </div>
+        <div class="bench-car" id="bench-car"></div>
+        <div class="till">
+          <div class="bank" id="bank-box" role="img" aria-label="Your stars"><span data-art="star"></span><b id="bank">0</b></div>
+          <button class="buy" id="buy"></button>
+        </div>
+      </div>
+      <div class="buddies" id="parts">
+        <button class="big-button home" id="garage-back" aria-label="Leave the garage" data-art="back"></button>
+      </div>
+    </section>
+
+    <section class="screen" id="rank">
+      <div class="rank-badge" id="rank-badge"></div>
+      <div class="says">
+        <div class="readable" id="rank-text"></div>
+        <button class="ear" id="rank-ear" aria-label="Read it" data-art="ear"></button>
+      </div>
+      <button class="big-button pulse" id="rank-next" aria-label="Next" data-art="play"></button>
+    </section>
+
+    <section class="screen" id="trophies">
+      <div class="says">
+        <div class="readable" id="trophy-text"></div>
+        <button class="ear" id="trophy-ear" aria-label="Read it" data-art="ear"></button>
+      </div>
+      <div class="ranks" id="ranks"></div>
+      <div class="cabinet">
+        <div class="shelf" id="shelf"></div>
+        <button class="big-button home" id="trophies-back" aria-label="Leave the trophy room" data-art="back"></button>
+      </div>
+    </section>
+
+    <section class="screen" id="scene">
+      <div class="says">
+        <div class="readable" id="scene-text"></div>
+        <button class="ear" id="scene-ear" aria-label="Read it" data-art="ear"></button>
+      </div>
+      <div class="stage" id="stage">
+        <div class="stage-car" id="stage-car"></div>
+        <div class="stage-penguin" id="stage-penguin"></div>
+        <div class="stage-zib" id="stage-zib"></div>
+      </div>
+      <div class="prizes" id="scene-foot">
+        <div class="tally" id="scene-tally">
+          <div class="count whole"><span data-art="caseStar"></span><b id="case-stars">0</b></div>
+          <div class="count"><span data-art="readingStar"></span><b id="case-reading">0</b></div>
+        </div>
+        <button class="big-button fix" id="scene-fix" aria-label="Garage" data-art="fix"></button>
+        <button class="big-button pulse" id="scene-next" aria-label="Next"></button>
+      </div>
+    </section>
+
+    <section class="screen" id="clue">
+      <div class="clue-card">
+        <div class="readable" id="clue-text"></div>
+        <button class="ear" id="clue-ear" aria-label="Read the clue" data-art="ear"></button>
+      </div>
+      <div class="answers" id="answers"></div>
+      <div class="helper">
+        <div class="buddy" id="clue-buddy"></div>
+        <div class="bubble" id="bubble">
+          <div class="readable" id="hint-text"></div>
+          <button class="ear" id="hint-ear" aria-label="Read the hint" data-art="ear"></button>
+        </div>
+        <div class="trail" id="trail"><span data-art="footprint"></span><span data-art="footprint"></span></div>
+      </div>
+    </section>
+
+    <section class="screen" id="drive">
+      <canvas id="space"></canvas>
+      <div class="hud">
+        <div class="count"><span data-art="star"></span><b id="drive-stars">0</b></div>
+        <div class="track"><div class="track-car" id="track-car"></div><div class="track-end" id="track-end"></div></div>
+        <div class="count whole" role="img" aria-label="Stars in this case"><span data-art="caseStar"></span><b id="drive-case">0</b></div>
+      </div>
+      <div class="hand" id="hand" data-art="hand"></div>
+    </section>
+
+    <section class="screen" id="arrive">
+      <div class="readable" id="arrive-text"></div>
+      <div class="landing">
+        <div class="landing-zib" id="landing-zib"></div>
+        <div class="landing-place" id="landing-place"></div>
+        <div class="landing-car" id="landing-car"></div>
+      </div>
+      <div class="prizes">
+        <div class="count"><span data-art="star"></span><b id="arrive-stars">0</b></div>
+        <div class="count whole" role="img" aria-label="Stars in this case"><span data-art="caseStar"></span><b id="arrive-case">0</b></div>
+        <div class="reading-star" id="reading-star" role="img" aria-label="Reading star" data-art="readingStar"></div>
+        <button class="big-button" id="arrive-next" aria-label="Next" data-art="play"></button>
+      </div>
+    </section>
+
+    <div class="menu" id="menu" role="dialog" aria-label="Menu">
+      <div class="menu-row" id="menu-main">
+        <button class="big-button again" id="restart" aria-label="Restart: start a new case" data-art="again"></button>
+        <button class="big-button go" id="resume" aria-label="Keep playing" data-art="play"></button>
+        <button class="big-button home" id="end" aria-label="End game: go to the title" data-art="home"></button>
+      </div>
+      <div class="menu-row" id="menu-sure" role="group" aria-label="Start a new case?">
+        <div class="menu-ask" data-art="again"></div>
+        <button class="big-button" id="sure-yes" aria-label="Yes, start again" data-art="yes"></button>
+        <button class="big-button no" id="sure-no" aria-label="No, go back" data-art="no"></button>
+      </div>
+    </div>
+
+    <button class="mute menu-button" id="menu-open" aria-label="Menu" data-art="pause"></button>
+    <button class="mute" id="mute" aria-label="Sound effects"></button>
+  </main>
+
+  <script src="cases.js?v=610c78ad"></script>
+  <script src="content.js?v=ffbb891a"></script>
+  <script src="gloss.js?v=accb6974"></script>
+  <script src="art.js?v=5242feaa"></script>
+  <script src="pictures.js?v=0b43f579"></script>
+  <script src="voice/clips.js?v=bbe6bfd7"></script>
+  <script src="sound.js?v=b63c29c1"></script>
+  <script src="audio.js?v=4ff9b138"></script>
+  <script src="world.js?v=6b1f0cfb"></script>
+  <script src="scenery.js?v=f9f11ce1"></script>
+  <script src="landscapes.js?v=af38411b"></script>
+  <script src="save.js?v=faf6622c"></script>
+  <script src="drive.js?v=48eb4e0d"></script>
+  <script src="game.js?v=92da2e65"></script>
+</body>
+</html>
