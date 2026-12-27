@@ -881,6 +881,375 @@ const CLIPS = {
    0.79
   ]
  },
+ "The Gold Crown": {
+  "file": "dff41a6b6df8.mp3",
+  "voice": "af_heart",
+  "seconds": 1.47,
+  "words": [
+   0.0,
+   0.27,
+   0.74
+  ]
+ },
+ "World Tour": {
+  "file": "adf5b45d6433.mp3",
+  "voice": "af_heart",
+  "seconds": 1.16,
+  "words": [
+   0.0,
+   0.58
+  ]
+ },
+ "Oh no! Zib took the gold crown!": {
+  "file": "f0c55bd13112.mp3",
+  "voice": "af_heart",
+  "seconds": 3.36,
+  "words": [
+   0.0,
+   0.38,
+   1.25,
+   1.65,
+   1.95,
+   2.13,
+   2.58
+  ]
+ },
+ "Gold Crown": {
+  "file": "256c87083f40.mp3",
+  "voice": "af_heart",
+  "seconds": 1.09,
+  "words": [
+   0.0,
+   0.48
+  ]
+ },
+ "I am sorry. Here is your crown!": {
+  "file": "5826bc89bed6.mp3",
+  "voice": "am_puck",
+  "seconds": 2.7,
+  "words": [
+   0.0,
+   0.3,
+   0.55,
+   1.49,
+   1.74,
+   1.87,
+   2.04
+  ]
+ },
+ "Zib hid by a big clock named Big Ben.": {
+  "file": "e2b94d84e109.mp3",
+  "voice": "af_heart",
+  "seconds": 3.65,
+  "words": [
+   0.0,
+   0.57,
+   0.92,
+   1.17,
+   1.32,
+   1.69,
+   2.24,
+   2.72,
+   3.07
+  ]
+ },
+ "You can ride a red bus there.": {
+  "file": "f03687c956ca.mp3",
+  "voice": "am_puck",
+  "seconds": 2.32,
+  "words": [
+   0.0,
+   0.24,
+   0.47,
+   0.84,
+   0.99,
+   1.37,
+   1.77
+  ]
+ },
+ "What can you ride in London?": {
+  "file": "0d31a76907cb.mp3",
+  "voice": "af_heart",
+  "seconds": 2.09,
+  "words": [
+   0.0,
+   0.35,
+   0.55,
+   0.77,
+   1.22,
+   1.37
+  ]
+ },
+ "It has an upstairs!": {
+  "file": "285e5c8a0c5a.mp3",
+  "voice": "am_puck",
+  "seconds": 1.58,
+  "words": [
+   0.0,
+   0.22,
+   0.44,
+   0.54
+  ]
+ },
+ "What does Big Ben do?": {
+  "file": "e9d4a5db4f89.mp3",
+  "voice": "af_heart",
+  "seconds": 1.95,
+  "words": [
+   0.0,
+   0.35,
+   0.65,
+   1.0,
+   1.37
+  ]
+ },
+ "It is a very big clock.": {
+  "file": "13e3c01f8cc1.mp3",
+  "voice": "am_puck",
+  "seconds": 2.03,
+  "words": [
+   0.0,
+   0.24,
+   0.42,
+   0.54,
+   0.97,
+   1.32
+  ]
+ },
+ "Zib went to see the Eiffel Tower.": {
+  "file": "e443065ba6e7.mp3",
+  "voice": "af_heart",
+  "seconds": 2.76,
+  "words": [
+   0.0,
+   0.55,
+   0.83,
+   1.0,
+   1.25,
+   1.5,
+   2.0
+  ]
+ },
+ "The tower is tall and made of iron.": {
+  "file": "7abf6419d190.mp3",
+  "voice": "am_puck",
+  "seconds": 2.67,
+  "words": [
+   0.0,
+   0.13,
+   0.66,
+   0.91,
+   1.41,
+   1.53,
+   1.78,
+   1.98
+  ]
+ },
+ "What is the Eiffel Tower made of?": {
+  "file": "b5babc5ecea2.mp3",
+  "voice": "af_heart",
+  "seconds": 2.68,
+  "words": [
+   0.0,
+   0.42,
+   0.59,
+   0.87,
+   1.42,
+   1.94,
+   2.34
+  ]
+ },
+ "It is a strong metal.": {
+  "file": "c349533f9550.mp3",
+  "voice": "am_puck",
+  "seconds": 1.68,
+  "words": [
+   0.0,
+   0.24,
+   0.42,
+   0.54,
+   1.07
+  ]
+ },
+ "What do they bake in France?": {
+  "file": "362753cbffc9.mp3",
+  "voice": "af_heart",
+  "seconds": 2.18,
+  "words": [
+   0.0,
+   0.35,
+   0.6,
+   0.82,
+   1.22,
+   1.45
+  ]
+ },
+ "You can eat it.": {
+  "file": "ee2e5fa5879f.mp3",
+  "voice": "am_puck",
+  "seconds": 1.18,
+  "words": [
+   0.0,
+   0.25,
+   0.5,
+   0.82
+  ]
+ },
+ "Zib flew by the Statue of Liberty.": {
+  "file": "28be7da8f454.mp3",
+  "voice": "af_heart",
+  "seconds": 3.06,
+  "words": [
+   0.0,
+   0.64,
+   1.04,
+   1.29,
+   1.47,
+   2.12,
+   2.29
+  ]
+ },
+ "She is green and holds up a light.": {
+  "file": "6ad65448feea.mp3",
+  "voice": "am_puck",
+  "seconds": 2.54,
+  "words": [
+   0.0,
+   0.32,
+   0.57,
+   1.14,
+   1.29,
+   1.67,
+   1.89,
+   2.02
+  ]
+ },
+ "What does the statue hold up?": {
+  "file": "07c626c54c01.mp3",
+  "voice": "af_heart",
+  "seconds": 2.3,
+  "words": [
+   0.0,
+   0.35,
+   0.6,
+   0.78,
+   1.45,
+   1.88
+  ]
+ },
+ "It gives light.": {
+  "file": "0605d4ff2ddb.mp3",
+  "voice": "am_puck",
+  "seconds": 1.04,
+  "words": [
+   0.0,
+   0.11,
+   0.43
+  ]
+ },
+ "What color is the statue?": {
+  "file": "a11e43bcaffa.mp3",
+  "voice": "af_heart",
+  "seconds": 2.24,
+  "words": [
+   0.0,
+   0.45,
+   0.92,
+   1.12,
+   1.3
+  ]
+ },
+ "Grass is this color too.": {
+  "file": "d90ac1b3eb1e.mp3",
+  "voice": "am_puck",
+  "seconds": 2.09,
+  "words": [
+   0.0,
+   0.58,
+   0.75,
+   1.03,
+   1.5
+  ]
+ },
+ "Zib ran to a place with wild lions.": {
+  "file": "d5cd9f307209.mp3",
+  "voice": "af_heart",
+  "seconds": 3.57,
+  "words": [
+   0.0,
+   0.56,
+   0.96,
+   1.14,
+   1.26,
+   1.81,
+   2.14,
+   2.74
+  ]
+ },
+ "You can see elephants there too.": {
+  "file": "969976d87cda.mp3",
+  "voice": "am_puck",
+  "seconds": 2.46,
+  "words": [
+   0.0,
+   0.25,
+   0.5,
+   0.83,
+   1.55,
+   1.88
+  ]
+ },
+ "Who has a very long neck?": {
+  "file": "49b2f2435be5.mp3",
+  "voice": "af_heart",
+  "seconds": 2.1,
+  "words": [
+   0.0,
+   0.33,
+   0.58,
+   0.71,
+   1.13,
+   1.56
+  ]
+ },
+ "It eats leaves from tall trees.": {
+  "file": "5d974433d0cb.mp3",
+  "voice": "am_puck",
+  "seconds": 2.52,
+  "words": [
+   0.0,
+   0.32,
+   0.72,
+   1.17,
+   1.4,
+   1.82
+  ]
+ },
+ "Who has a long trunk?": {
+  "file": "c06edefe86e1.mp3",
+  "voice": "af_heart",
+  "seconds": 1.74,
+  "words": [
+   0.0,
+   0.33,
+   0.58,
+   0.73,
+   1.16
+  ]
+ },
+ "It is very big and gray.": {
+  "file": "3b5089da6f7a.mp3",
+  "voice": "am_puck",
+  "seconds": 2.08,
+  "words": [
+   0.0,
+   0.21,
+   0.44,
+   0.89,
+   1.29,
+   1.44
+  ]
+ },
  "word:a": {
   "file": "9073ab667bb0.mp3",
   "voice": "af_heart",
@@ -946,6 +1315,16 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.64
  },
+ "word:bake": {
+  "file": "302a37807c23.mp3",
+  "voice": "af_heart",
+  "seconds": 0.65
+ },
+ "word:ben": {
+  "file": "9261dbdfa1b2.mp3",
+  "voice": "af_heart",
+  "seconds": 0.72
+ },
  "word:big": {
   "file": "9170941908d5.mp3",
   "voice": "af_heart",
@@ -958,6 +1337,16 @@ const CLIPS = {
  },
  "word:blue": {
   "file": "dbda0507d36d.mp3",
+  "voice": "af_heart",
+  "seconds": 0.69
+ },
+ "word:bus": {
+  "file": "4140f0521367.mp3",
+  "voice": "af_heart",
+  "seconds": 0.65
+ },
+ "word:by": {
+  "file": "da03871f6dec.mp3",
   "voice": "af_heart",
   "seconds": 0.69
  },
@@ -991,10 +1380,20 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.84
  },
+ "word:clock": {
+  "file": "f05b4eb9c599.mp3",
+  "voice": "af_heart",
+  "seconds": 0.75
+ },
  "word:cold": {
   "file": "11cce9760dd4.mp3",
   "voice": "af_heart",
   "seconds": 0.8
+ },
+ "word:color": {
+  "file": "2c309932ac3a.mp3",
+  "voice": "af_heart",
+  "seconds": 0.77
  },
  "word:cool": {
   "file": "15f97c8980b8.mp3",
@@ -1011,6 +1410,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.86
  },
+ "word:crown": {
+  "file": "84bad94e6785.mp3",
+  "voice": "af_heart",
+  "seconds": 0.78
+ },
  "word:day": {
   "file": "53b48a550fb7.mp3",
   "voice": "af_heart",
@@ -1025,6 +1429,11 @@ const CLIPS = {
   "file": "4617a4eb8216.mp3",
   "voice": "af_heart",
   "seconds": 0.69
+ },
+ "word:does": {
+  "file": "aea8d6103c42.mp3",
+  "voice": "af_heart",
+  "seconds": 0.67
  },
  "word:donut": {
   "file": "69760974afe3.mp3",
@@ -1056,10 +1465,30 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.66
  },
+ "word:eat": {
+  "file": "bb09952173fa.mp3",
+  "voice": "af_heart",
+  "seconds": 0.61
+ },
+ "word:eats": {
+  "file": "1979e73f4045.mp3",
+  "voice": "af_heart",
+  "seconds": 0.7
+ },
  "word:egypt": {
   "file": "da20519bdade.mp3",
   "voice": "af_heart",
   "seconds": 0.85
+ },
+ "word:eiffel": {
+  "file": "d03a69ec6092.mp3",
+  "voice": "af_heart",
+  "seconds": 0.8
+ },
+ "word:elephants": {
+  "file": "aad012174c23.mp3",
+  "voice": "af_heart",
+  "seconds": 0.97
  },
  "word:england": {
   "file": "1a52ae862b4a.mp3",
@@ -1086,6 +1515,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.75
  },
+ "word:flew": {
+  "file": "1924a9d10547.mp3",
+  "voice": "af_heart",
+  "seconds": 0.74
+ },
  "word:flower": {
   "file": "d830ac21e80a.mp3",
   "voice": "af_heart",
@@ -1106,10 +1540,20 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.76
  },
+ "word:from": {
+  "file": "18151e3fb012.mp3",
+  "voice": "af_heart",
+  "seconds": 0.6
+ },
  "word:galaxy": {
   "file": "acfe5fef2056.mp3",
   "voice": "af_heart",
   "seconds": 1.02
+ },
+ "word:gives": {
+  "file": "31efe876c81e.mp3",
+  "voice": "af_heart",
+  "seconds": 0.7
  },
  "word:goes": {
   "file": "b7ce69fb0001.mp3",
@@ -1125,6 +1569,11 @@ const CLIPS = {
   "file": "89607324cae8.mp3",
   "voice": "af_heart",
   "seconds": 0.77
+ },
+ "word:grass": {
+  "file": "7af4de90e0ec.mp3",
+  "voice": "af_heart",
+  "seconds": 0.84
  },
  "word:gray": {
   "file": "42b096ffdd32.mp3",
@@ -1171,6 +1620,21 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.65
  },
+ "word:hid": {
+  "file": "c5cf35a3d2b6.mp3",
+  "voice": "af_heart",
+  "seconds": 0.62
+ },
+ "word:hold": {
+  "file": "77ddd4b41941.mp3",
+  "voice": "af_heart",
+  "seconds": 0.72
+ },
+ "word:holds": {
+  "file": "c470ceb24952.mp3",
+  "voice": "af_heart",
+  "seconds": 0.77
+ },
  "word:hop": {
   "file": "dc3530f600b8.mp3",
   "voice": "af_heart",
@@ -1191,6 +1655,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.61
  },
+ "word:iron": {
+  "file": "7489c464d9e0.mp3",
+  "voice": "af_heart",
+  "seconds": 0.8
+ },
  "word:is": {
   "file": "ec79a0c03f9a.mp3",
   "voice": "af_heart",
@@ -1200,6 +1669,16 @@ const CLIPS = {
   "file": "b44f136e7c61.mp3",
   "voice": "af_heart",
   "seconds": 0.5
+ },
+ "word:leaves": {
+  "file": "52458c1f2da9.mp3",
+  "voice": "af_heart",
+  "seconds": 0.83
+ },
+ "word:liberty": {
+  "file": "b953ff3f8dc4.mp3",
+  "voice": "af_heart",
+  "seconds": 0.86
  },
  "word:light": {
   "file": "b2ff54a1375c.mp3",
@@ -1211,6 +1690,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.62
  },
+ "word:lions": {
+  "file": "2378c5d84873.mp3",
+  "voice": "af_heart",
+  "seconds": 0.91
+ },
  "word:live": {
   "file": "9cbab19bbd97.mp3",
   "voice": "af_heart",
@@ -1221,10 +1705,25 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.77
  },
+ "word:london": {
+  "file": "cc7982a49171.mp3",
+  "voice": "af_heart",
+  "seconds": 0.86
+ },
+ "word:long": {
+  "file": "6142f898fbc8.mp3",
+  "voice": "af_heart",
+  "seconds": 0.74
+ },
  "word:look": {
   "file": "839e910e7c14.mp3",
   "voice": "af_heart",
   "seconds": 0.62
+ },
+ "word:made": {
+  "file": "939e12d72cda.mp3",
+  "voice": "af_heart",
+  "seconds": 0.64
  },
  "word:make": {
   "file": "85600e3612cb.mp3",
@@ -1235,6 +1734,11 @@ const CLIPS = {
   "file": "6585b20ef53e.mp3",
   "voice": "af_heart",
   "seconds": 0.89
+ },
+ "word:metal": {
+  "file": "23407bfd2676.mp3",
+  "voice": "af_heart",
+  "seconds": 0.74
  },
  "word:moon": {
   "file": "233308ca7737.mp3",
@@ -1256,10 +1760,20 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.84
  },
+ "word:named": {
+  "file": "ae914dcf9e4b.mp3",
+  "voice": "af_heart",
+  "seconds": 0.81
+ },
  "word:near": {
   "file": "b4dd9692fa67.mp3",
   "voice": "af_heart",
   "seconds": 0.76
+ },
+ "word:neck": {
+  "file": "7330ccb2d522.mp3",
+  "voice": "af_heart",
+  "seconds": 0.68
  },
  "word:night": {
   "file": "d5ad670efc72.mp3",
@@ -1341,6 +1855,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.7
  },
+ "word:ride": {
+  "file": "e0ae969dc0e3.mp3",
+  "voice": "af_heart",
+  "seconds": 0.76
+ },
  "word:rocky": {
   "file": "44e0e2270de7.mp3",
   "voice": "af_heart",
@@ -1376,6 +1895,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.7
  },
+ "word:she": {
+  "file": "62c7ce90ec87.mp3",
+  "voice": "af_heart",
+  "seconds": 0.65
+ },
  "word:sky": {
   "file": "b0f73c856f75.mp3",
   "voice": "af_heart",
@@ -1401,6 +1925,16 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.65
  },
+ "word:statue": {
+  "file": "b20d19069981.mp3",
+  "voice": "af_heart",
+  "seconds": 0.82
+ },
+ "word:strong": {
+  "file": "073b9030e991.mp3",
+  "voice": "af_heart",
+  "seconds": 0.7
+ },
  "word:sun": {
   "file": "de93f80f3a33.mp3",
   "voice": "af_heart",
@@ -1410,6 +1944,11 @@ const CLIPS = {
   "file": "0cb65b8627d5.mp3",
   "voice": "af_heart",
   "seconds": 0.76
+ },
+ "word:tall": {
+  "file": "7dcf7c642fd7.mp3",
+  "voice": "af_heart",
+  "seconds": 0.68
  },
  "word:teal": {
   "file": "dc678a9a2609.mp3",
@@ -1441,6 +1980,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.66
  },
+ "word:this": {
+  "file": "3edce5e40d8a.mp3",
+  "voice": "af_heart",
+  "seconds": 0.69
+ },
  "word:tiger": {
   "file": "00547b625eb1.mp3",
   "voice": "af_heart",
@@ -1450,6 +1994,11 @@ const CLIPS = {
   "file": "1f6551efba1e.mp3",
   "voice": "af_heart",
   "seconds": 0.63
+ },
+ "word:too": {
+  "file": "9367c123286d.mp3",
+  "voice": "af_heart",
+  "seconds": 0.68
  },
  "word:took": {
   "file": "5f94eb68101c.mp3",
@@ -1461,6 +2010,16 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.82
  },
+ "word:tour": {
+  "file": "21cb3bd0ff9f.mp3",
+  "voice": "af_heart",
+  "seconds": 0.72
+ },
+ "word:tower": {
+  "file": "15e1fd6ee10e.mp3",
+  "voice": "af_heart",
+  "seconds": 0.8
+ },
  "word:tree": {
   "file": "3d1b00089a07.mp3",
   "voice": "af_heart",
@@ -1471,10 +2030,20 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.8
  },
+ "word:trunk": {
+  "file": "ea31ba5c6066.mp3",
+  "voice": "af_heart",
+  "seconds": 0.73
+ },
  "word:up": {
   "file": "a4a2bfec88d2.mp3",
   "voice": "af_heart",
   "seconds": 0.55
+ },
+ "word:upstairs": {
+  "file": "e2e9de56ece4.mp3",
+  "voice": "af_heart",
+  "seconds": 0.88
  },
  "word:us": {
   "file": "68c1bab09279.mp3",
@@ -1526,6 +2095,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.68
  },
+ "word:wild": {
+  "file": "a09f9a02939b.mp3",
+  "voice": "af_heart",
+  "seconds": 0.83
+ },
  "word:wildlife": {
   "file": "be484b0f26fc.mp3",
   "voice": "af_heart",
@@ -1535,6 +2109,11 @@ const CLIPS = {
   "file": "1444fc8f0a02.mp3",
   "voice": "af_heart",
   "seconds": 0.61
+ },
+ "word:world": {
+  "file": "f7c3fc9e7dcd.mp3",
+  "voice": "af_heart",
+  "seconds": 0.78
  },
  "word:you": {
   "file": "d1f343813041.mp3",
