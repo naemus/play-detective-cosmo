@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Detective Cosmo">
   <link rel="icon" href="icon.png?v=c3867d86">
   <link rel="apple-touch-icon" href="icon.png?v=c3867d86">
-  <link rel="stylesheet" href="style.css?v=45d4c960">
+  <link rel="stylesheet" href="style.css?v=7c5ee32d">
 </head>
 <body>
   <main id="game">
@@ -78,20 +78,28 @@
     </section>
 
     <section class="screen" id="rank">
-      <div class="rank-badge" id="rank-badge"></div>
       <div class="says">
         <div class="readable" id="rank-text"></div>
         <button class="ear" id="rank-ear" aria-label="Read it" data-art="ear"></button>
+      </div>
+      <div class="climb">
+        <div class="rank-badge" id="rank-badge"></div>
+        <div class="steps" id="goal-steps"></div>
+        <div class="goal-pic" id="goal-pic"></div>
+      </div>
+      <div class="says">
+        <div class="readable" id="goal-text"></div>
+        <button class="ear" id="goal-ear" aria-label="Read it" data-art="ear"></button>
       </div>
       <button class="big-button pulse" id="rank-next" aria-label="Next" data-art="play"></button>
     </section>
 
     <section class="screen" id="trophies">
+      <div class="ranks" id="ranks"></div>
       <div class="says">
         <div class="readable" id="trophy-text"></div>
         <button class="ear" id="trophy-ear" aria-label="Read it" data-art="ear"></button>
       </div>
-      <div class="ranks" id="ranks"></div>
       <div class="cabinet">
         <div class="shelf" id="shelf"></div>
         <button class="big-button home" id="trophies-back" aria-label="Leave the trophy room" data-art="back"></button>
@@ -192,18 +200,18 @@
   </main>
 
   <script src="cases.js?v=0382d5c4"></script>
-  <script src="content.js?v=c7a1d741"></script>
+  <script src="content.js?v=7b969842"></script>
   <script src="gloss.js?v=accb6974"></script>
   <script src="art.js?v=5242feaa"></script>
   <script src="pictures.js?v=0b43f579"></script>
-  <script src="voice/clips.js?v=5d23e8bb"></script>
+  <script src="voice/clips.js?v=c3065465"></script>
   <script src="sound.js?v=7b1c2675"></script>
   <script src="audio.js?v=373a6b01"></script>
   <script src="world.js?v=6b1f0cfb"></script>
   <script src="scenery.js?v=f9f11ce1"></script>
   <script src="landscapes.js?v=af38411b"></script>
-  <script src="save.js?v=46c76ecf"></script>
-  <script src="drive.js?v=cb399e27"></script>
-  <script src="game.js?v=b6d90b24"></script>
+  <script src="save.js?v=975c7be2"></script>
+  <script src="drive.js?v=946cee15"></script>
+  <script src="game.js?v=a5e06227"></script>
 </body>
 </html>

@@ -13,7 +13,10 @@ const Drive = (() => {
   const TREASURE_STARS = 10;     // what each is worth
   const FLY_SIZE = { "fly-gull": 126, "fly-blackbird": 76, "fly-weaver": 80, "fly-balloon": 100 }; // the aliens are 112
   const MOOD_EVERY = [3, 6];     // Zib changes his face this many seconds apart
-  const TRICK_CHANCE = TREASURE_CHANCE * 2; // how likely Zib is to do a barrel roll or a loop in a chase
+  // Zib's barrel rolls and loops. After a chase without one, the next chase always has one,
+  // and after a chase with two, the next four never have two.
+  const TRICK_CHANCE = 0.5;      // how likely a trick is when it is not already certain
+  const DOUBLE_CHANCE = 0.5;     // how likely a chase with a trick is to have a second one, when allowed
   const TRICK_SECONDS = 1.2;
 
   let g, ctx, W, H, S, dpr, raf = 0, last = 0;
@@ -48,10 +51,20 @@ const Drive = (() => {
     ];
   }
 
+  // When Zib will do his tricks in this chase, in seconds
+  function planTricks() {
+    if (TESTING) return [3, 8, 13, 18, 23, 28]; // the test link shows plenty
+    const { noTrick, sinceDouble } = Save.data;
+    if (!noTrick && Math.random() >= TRICK_CHANCE) return [];
+    if (sinceDouble < 4 || Math.random() >= DOUBLE_CHANCE) return [between([5, 25])];
+    const first = between([4, 14]);
+    return [first, between([first + 5, 25])];
+  }
+
   function start(options) {
     stop();
     W = H = 0;
-    g = { ...options, t: 0, stars: 0, tools: [], run: 0, things: [], bits: [], pops: [], lost: [], trick: null, trickAt: TESTING ? 3 : Math.random() < TRICK_CHANCE ? 5 + Math.random() * 20 : Infinity, tricks: 0,
+    g = { ...options, t: 0, stars: 0, tools: [], run: 0, things: [], bits: [], pops: [], lost: [], trick: null, plan: planTricks(), tricks: 0,
           treasureAt: Math.random() < TREASURE_CHANCE ? 8 + Math.random() * 14 : Infinity, nextStar: 0.8, nextRock: 2.5,
           look: Scenery.scenes[options.scene], mood: "", moodUntil: 0, nextMood: 2, nextSmoke: 1.2, puffs: 0,
           bumpT: 0, paused: false, pointer: null, landed: false };
@@ -126,7 +139,7 @@ const Drive = (() => {
     if (TESTING && g.tricks % 2 && !room) return; // the test link takes turns: roll, loop, roll, loop
     g.trick = { from: g.t, loop: room && (TESTING ? g.tricks % 2 === 1 : Math.random() < 0.5), high };
     g.tricks++;
-    g.trickAt = TESTING ? g.t + 5 : Infinity;
+    g.plan.shift();
     Sound.trick();
   }
 
@@ -221,7 +234,7 @@ const Drive = (() => {
       if (g.look.ground) { aim.x = landing > 1.7 ? W * 1.5 : W * 0.45; aim.y = ground() - 85 * S; }
       else { aim.x = W * 0.72; aim.y = H * 0.54; }
     } else {
-      if (g.t > g.trickAt && landing < -2 && Math.abs(g.treasureAt - g.t) > 2) startTrick();
+      if (!g.trick && g.t > g.plan[0] && landing < -2 && Math.abs(g.treasureAt - g.t) > 2) startTrick();
       if (g.t > g.treasureAt) {
         g.treasureAt = Infinity;
         g.nextStar = g.t + 1; // room to see it
@@ -341,7 +354,9 @@ const Drive = (() => {
 
     g.onProgress(clamp(g.t / (DRIVE_SECONDS + LANDING_SECONDS), 0, 1));
     if (landing > LANDING_SECONDS) {
-      const { onDone, stars, tools } = g;
+      const { onDone, stars, tools, tricks } = g;
+      Save.data.noTrick = tricks ? 0 : Save.data.noTrick + 1;
+      Save.data.sinceDouble = tricks > 1 ? 0 : Save.data.sinceDouble + 1;
       stop();
       onDone(stars, tools);
     }

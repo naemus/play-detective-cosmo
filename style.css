@@ -267,7 +267,12 @@ h1 { color: #fff; font-size: clamp(40px, 8vw, 88px); text-align: center; text-sh
 
 /* Ranks and the trophy room */
 .big-button.medal { background: #fff3b0; box-shadow: 0 9px 0 #b98a14; border-color: #ffd52e; width: 104px; height: 104px; padding: 12px; }
-.rank-badge { width: min(38vh, 46vw); animation: spin-in .9s backwards; }
+.climb { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 48px); }
+.rank-badge { width: min(32vh, 34vw); animation: spin-in .9s backwards; }
+.steps { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 44px; font-weight: 700; }
+.steps i { width: 32px; height: 32px; border-radius: 50%; border: 5px solid #ffd52e; } .steps i.full { background: #ffd52e; }
+.goal-pic { width: min(20vh, 22vw); } .goal-pic svg { height: auto; }
+.goal-pic.locked { filter: grayscale(1) brightness(.75); opacity: .75; }
 .rank-badge svg { height: auto; }
 .ranks { display: flex; justify-content: center; align-items: flex-start; gap: clamp(8px, 2vw, 28px); }
 .rank { width: 166px; display: flex; flex-direction: column; align-items: center; color: #fff; font-size: 32px; font-weight: 600; line-height: 1.05; text-align: center; }

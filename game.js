@@ -1,6 +1,6 @@
 /* Screens and rules.
    Garage: opened from the title, the companion screen or the end of a case.
-   title -> choose a companion -> choose a case (if there are several) -> theft -> its stops (clue, drive, 2 questions) -> catch Zib -> new rank, trophy room */
+   title -> rank and next goal -> choose a companion -> choose a case (if there are several) -> theft -> its stops (clue, drive, 2 questions) -> catch Zib -> new rank, trophy room */
 (() => {
   const $ = id => document.getElementById(id);
   const pick = list => list[Math.floor(Math.random() * list.length)];
@@ -108,8 +108,7 @@
 
   $("go").onclick = () => {
     Sound.tap();
-    if (save.run) startStop(); // carry on from the last finished stop
-    else chooseBuddy();
+    openRank(save.run ? startStop : chooseBuddy); // a case not finished yet carries on from its last finished stop
   };
 
   function chooseBuddy() {
@@ -310,13 +309,35 @@
 
   /* ---------- Ranks and the trophy room ---------- */
 
-  function celebrateRank() {
-    const rank = CONTENT.ranks[rankAt(save.solved)];
-    const read = readable($("rank-text"), rank.says);
+  // What to aim for next: { text, pic, done, of }
+  function nextGoal() {
+    const { ranks, goals, cases, garage } = CONTENT, now = rankAt(save.solved), next = ranks[now + 1];
+    if (next) {
+      const from = ranks[now].cases, more = next.cases - save.solved;
+      return { text: goals.rank(more, next.name, !save.solved), pic: "rank-" + next.badge, done: save.solved - from, of: next.cases - from, locked: true };
+    }
+    const won = cases.filter(c => save.trophies[c.id]).length;
+    if (won < cases.length) return { text: goals.trophies, pic: "prize-none", done: won, of: cases.length };
+    const parts = PARTS.flatMap(k => garage[k].filter(p => p.price).map(p => owns(k, p))), have = parts.filter(Boolean).length;
+    if (have < parts.length) return { text: goals.parts, pic: "fix", done: have, of: parts.length };
+    return { text: goals.done, pic: "star", done: 0, of: 0 };
+  }
+
+  // The rank now and the next goal: at the start of a game, and as a celebration when a rank is reached
+  function openRank(next, isNew) {
+    const rank = CONTENT.ranks[rankAt(save.solved)], goal = nextGoal();
+    const read = readable($("rank-text"), rank.says), readGoal = readable($("goal-text"), goal.text);
     $("rank-ear").onclick = () => read($("rank-ear"));
+    $("goal-ear").onclick = () => readGoal($("goal-ear"));
     paint("rank-badge", "rank-" + rank.badge);
-    $("rank-next").onclick = () => { Sound.tap(); openTrophies(chooseBuddy, theCase.id); };
+    paint("goal-pic", goal.pic);
+    $("goal-pic").classList.toggle("locked", !!goal.locked);
+    // A dot for each step, or numbers when there are many
+    $("goal-steps").innerHTML = goal.of > 5 ? `${goal.done} / ${goal.of}` : Array.from({ length: goal.of }, (_, n) => `<i class="${n < goal.done ? "full" : ""}"></i>`).join("");
+    $("rank-next").onclick = () => { Sound.tap(); next(); };
+    document.querySelectorAll(".confetti").forEach(c => c.remove());
     show("rank");
+    if (!isNew) return;
     confetti($("rank"));
     Sound.jackpot();
     later(Sound.win, 700);
@@ -324,7 +345,8 @@
 
   // justWon: the case whose trophy should spin into place
   function openTrophies(leave, justWon) {
-    const read = readable($("trophy-text"), CONTENT.trophyText), now = rankAt(save.solved);
+    const back = CONTENT.cases.filter(c => save.trophies[c.id]).length, now = rankAt(save.solved);
+    const read = readable($("trophy-text"), CONTENT.trophyText[Math.min(back, 2)]);
     $("trophy-ear").onclick = () => read($("trophy-ear"));
 
     $("ranks").textContent = "";
@@ -440,7 +462,7 @@
       confetti($("stage"));
     }, 4300);
     later(() => { paint("stage-zib", "zib-bare"); $("scene-foot").classList.remove("off"); }, 6000);
-    $("scene-next").onclick = () => { Sound.tap(); promoted ? celebrateRank() : openTrophies(chooseBuddy, theCase.id); };
+    $("scene-next").onclick = () => { Sound.tap(); promoted ? openRank(() => openTrophies(chooseBuddy, theCase.id), true) : openTrophies(() => openRank(chooseBuddy), theCase.id); };
   }
 
   /* ---------- One stop: travel clue, drive, two questions ---------- */

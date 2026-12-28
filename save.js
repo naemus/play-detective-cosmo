@@ -2,13 +2,14 @@
 const Save = (() => {
   const KEY = TESTING ? "space-detective-test" : TRYING ? "space-detective-try" : "space-detective"; // trying a case or testing never touches real progress
   const PARTS = ["paint", "wheels", "fire"];
-  const fresh = { buddy: null, look: {}, owned: [], trophies: null, stars: 0, reading: 0, solved: 0, chase: 0, tools: null, used: 0, run: null };
+  const fresh = { buddy: null, look: {}, owned: [], trophies: null, stars: 0, reading: 0, solved: 0, chase: 0, tools: null, used: 0, noTrick: 0, sinceDouble: 9, run: null };
   if (TESTING) Object.assign(fresh, { stars: 1500, reading: 25, tools: { gear: 2, wrench: 1, drill: 1 } });
   const TOOLS = ["gear", "wrench", "drill"];
   // stars: ready to spend. look: the parts on the car, { paint, wheels, fire }. owned: bought parts, such as "paint:red"
   // Earned over all cases, and never spent. chase: stars from the chases. reading: answers right first time with nothing
   // read aloud. tools: special items caught from Zib, such as { gear: 1, wrench: 0, drill: 2 }
   // used: how many of those special items have been spent in the garage
+  // noTrick: chases in a row in which Zib did no trick. sinceDouble: chases since he last did two
   // trophies: how many times each case was solved, such as { "red-hat": 2 }
   // run: the case being played = { id: which case, order: [stop numbers], done, stars, reading, chase, tools, scenes: [used] }
 
@@ -26,6 +27,8 @@ const Save = (() => {
     s.trophies = Object.fromEntries(CASES.map(c => [c.id, count(won[c.id]) ? won[c.id] : 0]));
     s.tools = cleanTools(s.tools);
     if (!count(s.chase)) s.chase = 0;
+    if (!count(s.noTrick)) s.noTrick = 0;
+    if (!count(s.sinceDouble)) s.sinceDouble = 9;
     s.used = count(s.used) ? Math.min(s.used, TOOLS.reduce((n, k) => n + s.tools[k], 0)) : 0;
     if (s.run) { // a case begun before these were counted
       s.run.tools = cleanTools(s.run.tools);
@@ -54,6 +57,9 @@ const Save = (() => {
   }
 
   const data = load();
+  // ?test=5 starts the test link with 5 cases solved, to look at any rank
+  const solved = TESTING && parseInt(new URLSearchParams(location.search).get("test"), 10);
+  if (solved >= 0 && solved !== false) data.solved = solved;
   return {
     data,
     now() {

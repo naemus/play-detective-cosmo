@@ -67,16 +67,42 @@ const CLIPS = {
    1.4
   ]
  },
- "Look what you got back!": {
-  "file": "07d31c1ecd00.mp3",
+ "Get things back from Zib!": {
+  "file": "2c64ba21526b.mp3",
   "voice": "af_heart",
-  "seconds": 1.8,
+  "seconds": 2.13,
   "words": [
    0.0,
-   0.42,
-   0.62,
-   0.82,
-   1.17
+   0.37,
+   0.79,
+   1.22,
+   1.54
+  ]
+ },
+ "You got this back from Zib!": {
+  "file": "1799013965a0.mp3",
+  "voice": "af_heart",
+  "seconds": 2.31,
+  "words": [
+   0.0,
+   0.32,
+   0.69,
+   0.99,
+   1.42,
+   1.74
+  ]
+ },
+ "You got these back from Zib!": {
+  "file": "6db0450d8bc7.mp3",
+  "voice": "af_heart",
+  "seconds": 2.34,
+  "words": [
+   0.0,
+   0.32,
+   0.69,
+   1.04,
+   1.47,
+   1.79
   ]
  },
  "Rookie": {
@@ -117,6 +143,20 @@ const CLIPS = {
    0.72
   ]
  },
+ "Solve 1 case to be a Detective!": {
+  "file": "3b8d89974416.mp3",
+  "voice": "af_heart",
+  "seconds": 3.34,
+  "words": [
+   0.0,
+   0.65,
+   1.0,
+   1.47,
+   1.7,
+   2.05,
+   2.3
+  ]
+ },
  "Star Detective": {
   "file": "72c5b5bb54be.mp3",
   "voice": "af_heart",
@@ -138,6 +178,38 @@ const CLIPS = {
    1.21
   ]
  },
+ "Solve 2 more cases to be a Star Detective!": {
+  "file": "52320da50277.mp3",
+  "voice": "af_heart",
+  "seconds": 4.12,
+  "words": [
+   0.0,
+   0.67,
+   0.95,
+   1.27,
+   2.0,
+   2.22,
+   2.5,
+   2.75,
+   3.17
+  ]
+ },
+ "Solve 1 more case to be a Star Detective!": {
+  "file": "92b1912fa214.mp3",
+  "voice": "af_heart",
+  "seconds": 4.12,
+  "words": [
+   0.0,
+   0.69,
+   0.99,
+   1.34,
+   1.92,
+   2.14,
+   2.42,
+   2.67,
+   3.12
+  ]
+ },
  "Galaxy Detective": {
   "file": "5f65d76e14e0.mp3",
   "voice": "af_heart",
@@ -157,6 +229,91 @@ const CLIPS = {
    0.54,
    0.74,
    1.49
+  ]
+ },
+ "Solve 3 more cases to be a Galaxy Detective!": {
+  "file": "9111dc3c2dd7.mp3",
+  "voice": "af_heart",
+  "seconds": 4.54,
+  "words": [
+   0.0,
+   0.7,
+   1.05,
+   1.4,
+   2.17,
+   2.4,
+   2.67,
+   2.92,
+   3.65
+  ]
+ },
+ "Solve 2 more cases to be a Galaxy Detective!": {
+  "file": "f92e21bcd01b.mp3",
+  "voice": "af_heart",
+  "seconds": 4.42,
+  "words": [
+   0.0,
+   0.67,
+   0.95,
+   1.27,
+   2.0,
+   2.2,
+   2.47,
+   2.72,
+   3.47
+  ]
+ },
+ "Solve 1 more case to be a Galaxy Detective!": {
+  "file": "cd93f740ae4e.mp3",
+  "voice": "af_heart",
+  "seconds": 4.37,
+  "words": [
+   0.0,
+   0.7,
+   1.0,
+   1.35,
+   1.92,
+   2.15,
+   2.42,
+   2.67,
+   3.42
+  ]
+ },
+ "Get a prize from every case!": {
+  "file": "1c0c9f64447b.mp3",
+  "voice": "af_heart",
+  "seconds": 2.54,
+  "words": [
+   0.0,
+   0.29,
+   0.42,
+   1.14,
+   1.44,
+   1.89
+  ]
+ },
+ "Get every car part!": {
+  "file": "c2e882ad97cb.mp3",
+  "voice": "af_heart",
+  "seconds": 1.83,
+  "words": [
+   0.0,
+   0.32,
+   0.77,
+   1.2
+  ]
+ },
+ "You did it all! Play again!": {
+  "file": "85549b1a1163.mp3",
+  "voice": "af_heart",
+  "seconds": 2.53,
+  "words": [
+   0.0,
+   0.3,
+   0.55,
+   0.73,
+   1.4,
+   1.8
   ]
  },
  "Teal": {
@@ -1679,10 +1836,30 @@ const CLIPS = {
    1.44
   ]
  },
+ "word:1": {
+  "file": "f02ecd604747.mp3",
+  "voice": "af_heart",
+  "seconds": 0.7
+ },
+ "word:2": {
+  "file": "3b9b96cbdcb6.mp3",
+  "voice": "af_heart",
+  "seconds": 0.68
+ },
+ "word:3": {
+  "file": "7021cfcd0a17.mp3",
+  "voice": "af_heart",
+  "seconds": 0.79
+ },
  "word:a": {
   "file": "9073ab667bb0.mp3",
   "voice": "af_heart",
   "seconds": 0.56
+ },
+ "word:again": {
+  "file": "29e764a14b9a.mp3",
+  "voice": "af_heart",
+  "seconds": 0.83
  },
  "word:air": {
   "file": "2814dbfd8e8d.mp3",
@@ -1759,6 +1936,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.86
  },
+ "word:be": {
+  "file": "3702b3635099.mp3",
+  "voice": "af_heart",
+  "seconds": 0.59
+ },
  "word:ben": {
   "file": "9261dbdfa1b2.mp3",
   "voice": "af_heart",
@@ -1808,6 +1990,11 @@ const CLIPS = {
   "file": "6d7ad43eb65e.mp3",
   "voice": "af_heart",
   "seconds": 0.74
+ },
+ "word:cases": {
+  "file": "70648f868497.mp3",
+  "voice": "af_heart",
+  "seconds": 0.92
  },
  "word:cat": {
   "file": "5839ea9d7f7d.mp3",
@@ -1883,6 +2070,11 @@ const CLIPS = {
   "file": "09019662d1b8.mp3",
   "voice": "af_heart",
   "seconds": 1.05
+ },
+ "word:did": {
+  "file": "b44fd4e3ca17.mp3",
+  "voice": "af_heart",
+  "seconds": 0.68
  },
  "word:do": {
   "file": "4617a4eb8216.mp3",
@@ -1964,6 +2156,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.85
  },
+ "word:every": {
+  "file": "0d252490ed1f.mp3",
+  "voice": "af_heart",
+  "seconds": 0.72
+ },
  "word:falls": {
   "file": "20ed54c46cdd.mp3",
   "voice": "af_heart",
@@ -2028,6 +2225,11 @@ const CLIPS = {
   "file": "acfe5fef2056.mp3",
   "voice": "af_heart",
   "seconds": 1.02
+ },
+ "word:get": {
+  "file": "013523add663.mp3",
+  "voice": "af_heart",
+  "seconds": 0.62
  },
  "word:gives": {
   "file": "31efe876c81e.mp3",
@@ -2274,6 +2476,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.73
  },
+ "word:more": {
+  "file": "34f3df40ca65.mp3",
+  "voice": "af_heart",
+  "seconds": 0.72
+ },
  "word:most": {
   "file": "7c76c6c82d3b.mp3",
   "voice": "af_heart",
@@ -2344,6 +2551,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.71
  },
+ "word:part": {
+  "file": "f0dfbc22b33d.mp3",
+  "voice": "af_heart",
+  "seconds": 0.68
+ },
  "word:pick": {
   "file": "45b06f87555f.mp3",
   "voice": "af_heart",
@@ -2358,6 +2570,16 @@ const CLIPS = {
   "file": "13b7067775b4.mp3",
   "voice": "af_heart",
   "seconds": 0.81
+ },
+ "word:play": {
+  "file": "2c4910555168.mp3",
+  "voice": "af_heart",
+  "seconds": 0.69
+ },
+ "word:prize": {
+  "file": "124a4a95b7db.mp3",
+  "voice": "af_heart",
+  "seconds": 0.86
  },
  "word:puppy": {
   "file": "3accbb4242f7.mp3",
@@ -2469,6 +2691,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.84
  },
+ "word:solve": {
+  "file": "acd146203b94.mp3",
+  "voice": "af_heart",
+  "seconds": 0.84
+ },
  "word:sorry": {
   "file": "bee546da1fae.mp3",
   "voice": "af_heart",
@@ -2534,6 +2761,11 @@ const CLIPS = {
   "voice": "af_heart",
   "seconds": 0.65
  },
+ "word:these": {
+  "file": "63b7ca46307c.mp3",
+  "voice": "af_heart",
+  "seconds": 0.82
+ },
  "word:they": {
   "file": "8dd8219c5556.mp3",
   "voice": "af_heart",
@@ -2543,6 +2775,11 @@ const CLIPS = {
   "file": "4eee743ee16c.mp3",
   "voice": "af_heart",
   "seconds": 0.66
+ },
+ "word:things": {
+  "file": "f5a04949841e.mp3",
+  "voice": "af_heart",
+  "seconds": 0.79
  },
  "word:this": {
   "file": "3edce5e40d8a.mp3",
