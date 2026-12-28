@@ -106,6 +106,25 @@ h1 { color: #fff; font-size: clamp(40px, 8vw, 88px); text-align: center; text-sh
 .word.lit { background: #ffe066; }
 
 /* Clue */
+#clue { padding-top: calc(84px + env(safe-area-inset-top)); }
+.map { /* the case so far, between the two round buttons */
+  position: absolute; top: calc(8px + env(safe-area-inset-top)); left: calc(84px + env(safe-area-inset-left)); right: calc(84px + env(safe-area-inset-right));
+  height: 70px; display: flex; align-items: center; justify-content: center;
+}
+.map span { position: relative; flex: 0 1 52px; min-width: 30px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+.map svg { height: auto; max-height: 100%; }
+.map .now { flex-basis: 66px; margin: 0 4px; padding: 7px; border-radius: 50%; background: #ffe06655; box-shadow: 0 0 0 4px #ffd52e; }
+.map .hidden:not(.now) { flex-basis: 44px; border-radius: 50%; border: 4px dashed #ffffff88; }
+.map b { color: #fff; font-size: 26px; line-height: 1; } .map .now b { font-size: 38px; }
+.map em { position: absolute; right: -6px; bottom: -4px; width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: #22b455; border: 2px solid #fff; }
+.map i { flex: 0 1 42px; min-width: 6px; height: 6px; margin: 0 6px; border-radius: 3px; background: #ffffff44; } .map i.gone { background: #a6e22e; }
+.map .zib { flex-basis: 62px; }
+@media (orientation: landscape) and (max-height: 760px) { /* make room for the map */
+  #clue .clue-card { min-height: 104px; padding-top: 12px; padding-bottom: 12px; font-size: clamp(32px, 4.2vw, 44px); }
+  #clue .word .new-pic { width: 46px; height: 46px; }
+  #clue .answer { width: min(27vw, 29vh, 230px); padding: 8px 10px 9px; }
+  #clue .answer.right { transform: scale(1.05); }
+}
 .clue-card {
   position: relative; width: min(100% - 120px, 960px); min-height: 150px;
   display: flex; align-items: center; justify-content: center;
@@ -168,7 +187,7 @@ h1 { color: #fff; font-size: clamp(40px, 8vw, 88px); text-align: center; text-sh
 
 @media (orientation: portrait) { /* the hint gets its own line, with the footprints and the next button under it */
   .helper { height: auto; flex-wrap: wrap; }
-  .helper .bubble { max-width: calc(100% - 122px); margin-right: auto; }
+  .helper .bubble { flex: 1 0 calc(100% - 122px); max-width: calc(100% - 122px); justify-content: space-between; } /* fills its line, so the next button always stays on the right */
   .tally { gap: 10px; }
   .prizes { flex-wrap: wrap; justify-content: center; gap: 22px; }
 }
@@ -332,6 +351,8 @@ h1 { color: #fff; font-size: clamp(40px, 8vw, 88px); text-align: center; text-sh
 .landing-zib { position: absolute; width: 44%; right: -8%; top: 0; animation: peek 2.6s ease-in-out .5s infinite alternate backwards; }
 .landing-car svg, .landing-zib svg { height: auto; }
 .prizes { display: flex; align-items: center; gap: 34px; }
+#arrive-tools { min-width: 0; }
+#arrive-tools .caught { animation: spin-in .9s .8s backwards; }
 #reading-star.on span { animation: spin-in .9s .5s backwards; }
 
 @keyframes giggle { from { transform: translateY(-4px) rotate(-2deg); } to { transform: translateY(4px) rotate(2deg); } }

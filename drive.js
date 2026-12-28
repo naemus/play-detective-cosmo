@@ -1,9 +1,16 @@
 /* The drive: chase Zib, collect the stars he drops, dodge what is in the way. It cannot be failed. */
 const Drive = (() => {
   // Easy things to tune
-  const DRIVE_SECONDS = 32;      // plus the landing below
+  const DRIVE_SECONDS = 44;      // plus the landing below
   const LANDING_SECONDS = 3;
-  const STAR_EVERY = 0.55;       // seconds between stars
+  const BURSTS = {
+    stars: 55,                   // stars in every chase
+    count: [6, 8],               // how many bursts in a chase (6 or 7)
+    every: [0.34, 0.44],         // seconds between stars inside a burst
+    tempo: 1.35,                 // how much faster the music goes
+    toss: 0.2,                   // obstacles Zib throws, for each star he drops
+    room: 0.8                    // extra seconds around one thrown in the middle of a burst, so it can be dodged
+  };
   const OBSTACLE_EVERY = 2.2;    // seconds between obstacles
   const CROSS_SECONDS = 3.2;     // time for a star to cross the screen
 
@@ -51,23 +58,62 @@ const Drive = (() => {
     ];
   }
 
+  // Split a total into random shares, the biggest at most about twice the smallest
+  function shares(total, n) {
+    const w = Array.from({ length: n }, () => between([0.65, 1.35])), sum = w.reduce((a, b) => a + b);
+    return w.map(x => x / sum * total);
+  }
+
+  // Bursts of stars with lulls between them: { bursts: [{ from, to, times }], tosses: [when Zib throws an obstacle] }.
+  // The number of stars is the same in every chase
+  function planBursts() {
+    const total = BURSTS.stars, n = Math.floor(between(BURSTS.count));
+    let given = 0, sum = 0;
+    const sizes = shares(total, n).map(x => { sum += x; const size = Math.round(sum) - given; given += size; return size; });
+    const gaps = sizes.map(() => between(BURSTS.every));
+    // Each throw is in the middle of a burst or in a lull, at most one in each
+    const spots = sizes.flatMap((size, i) => size > 3 ? [["burst", i], ["lull", i]] : [["lull", i]]).sort(() => Math.random() - 0.5)
+      .slice(0, Math.floor(total * BURSTS.toss + Math.random()));
+    const has = (kind, i) => spots.some(([k, j]) => k === kind && j === i);
+    const after = sizes.map((size, i) => has("burst", i) ? 1 + Math.floor(Math.random() * (size - 2)) : Infinity); // thrown before this star
+    const busy = sizes.reduce((s, size, i) => s + (size - 1) * gaps[i] + (after[i] < size ? BURSTS.room : 0), 0);
+    const lulls = shares(DRIVE_SECONDS - 0.5 - busy, n), tosses = [];
+    let t = 0;
+    const bursts = sizes.map((size, i) => {
+      const from = t + lulls[i], times = Array.from({ length: size }, (_, k) => from + k * gaps[i] + (k >= after[i] ? BURSTS.room : 0));
+      if (has("lull", i)) tosses.push(between([t + 0.7, from - 0.7]));
+      if (after[i] < size) tosses.push((times[after[i] - 1] + times[after[i]]) / 2);
+      t = times[size - 1];
+      return { from, to: t, times, quiet: !has("lull", i) };
+    });
+    return { bursts, tosses };
+  }
+
   // When Zib will do his tricks in this chase, in seconds
   function planTricks() {
-    if (TESTING) return [3, 8, 13, 18, 23, 28]; // the test link shows plenty
+    if (TESTING) return [3, 8, 13, 18, 23, 28, 33, 38]; // the test link shows plenty
     const { noTrick, sinceDouble } = Save.data;
     if (!noTrick && Math.random() >= TRICK_CHANCE) return [];
-    if (sinceDouble < 4 || Math.random() >= DOUBLE_CHANCE) return [between([5, 25])];
-    const first = between([4, 14]);
-    return [first, between([first + 5, 25])];
+    if (sinceDouble < 4 || Math.random() >= DOUBLE_CHANCE) return [between([5, 36])];
+    const first = between([4, 20]);
+    return [first, between([first + 5, 36])];
   }
 
   function start(options) {
     stop();
     W = H = 0;
     g = { ...options, t: 0, stars: 0, tools: [], run: 0, things: [], bits: [], pops: [], lost: [], trick: null, plan: planTricks(), tricks: 0,
-          treasureAt: Math.random() < TREASURE_CHANCE ? 8 + Math.random() * 14 : Infinity, nextStar: 0.8, nextRock: 2.5,
+          treasureAt: Infinity, nextRock: 2.5, bursts: null, drops: [], tosses: [], fast: false,
           look: Scenery.scenes[options.scene], mood: "", moodUntil: 0, nextMood: 2, nextSmoke: 1.2, puffs: 0,
           bumpT: 0, paused: false, pointer: null, landed: false };
+    Object.assign(g, planBursts());
+    g.drops = g.bursts.flatMap(b => b.times);
+    if (Math.random() < TREASURE_CHANCE) { // something special comes in the middle of a lull
+      const all = g.bursts.map((_, i) => i).slice(1), quiet = all.filter(i => g.bursts[i].quiet), from = quiet.length ? quiet : all;
+      const i = from[Math.floor(Math.random() * from.length)];
+      g.treasureAt = (g.bursts[i - 1].to + g.bursts[i].from) / 2;
+      g.tosses = g.tosses.filter(t => Math.abs(t - g.treasureAt) > 1.5); // never thrown on top of it
+    }
     g.canvas.style.background = g.look.sky;
     ctx = g.canvas.getContext("2d");
     size();
@@ -191,6 +237,16 @@ const Drive = (() => {
     }
   }
 
+  // Zib throws something that belongs in this place: an acorn, a snowball, a coconut...
+  function toss() {
+    g.tosses.shift();
+    const { ball, fly = [] } = g.look, zib = zibNow(), at = { x: zib.x - W * 0.02, y: zib.y, a: 0, tossed: true };
+    const pic = ball || fly[Math.floor(Math.random() * fly.length)];
+    g.things.push(ball ? { ...at, kind: "ball", pic, turn: -5 } : { ...at, kind: "fly", pic, wide: (FLY_SIZE[pic] || 112) * S });
+    if (g.t > g.moodUntil) { g.mood = "tongue"; g.moodUntil = g.t + 0.9; } // the face only; the sound is saved for bumps
+    Sound.toss();
+  }
+
   function bump(x, y) {
     g.bumpT = 1.1;
     g.run = 0;
@@ -229,7 +285,7 @@ const Drive = (() => {
     const landing = g.t - DRIVE_SECONDS; // above 0 once the planet comes into view
 
     if (landing > 0) {
-      if (!g.landed) { g.landed = true; Sound.zoom(); g.onSteer(); }
+      if (!g.landed) { g.landed = true; Sound.tempo(1); Sound.zoom(); g.onSteer(); }
       // Land on the planet, or race through the finish gate
       if (g.look.ground) { aim.x = landing > 1.7 ? W * 1.5 : W * 0.45; aim.y = ground() - 85 * S; }
       else { aim.x = W * 0.72; aim.y = H * 0.54; }
@@ -237,13 +293,16 @@ const Drive = (() => {
       if (!g.trick && g.t > g.plan[0] && landing < -2 && Math.abs(g.treasureAt - g.t) > 2) startTrick();
       if (g.t > g.treasureAt) {
         g.treasureAt = Infinity;
-        g.nextStar = g.t + 1; // room to see it
         g.things.push({ kind: "treasure", pic: TREASURES[Math.floor(Math.random() * TREASURES.length)], x: W * 0.86, y: zibY(g.t), a: 0 });
         setMood("oops", 2);
         Sound.treasure();
       }
-      if (g.t > g.nextStar) {
-        g.nextStar += STAR_EVERY;
+      // The music speeds up just before a burst, and settles as it ends
+      const fast = g.bursts.some(b => g.t > b.from - 0.7 && g.t < b.to - 0.3);
+      if (fast !== g.fast) Sound.tempo((g.fast = fast) ? BURSTS.tempo : 1);
+      if (g.t > g.tosses[0]) toss();
+      if (g.t > g.drops[0]) {
+        g.drops.shift();
         const zib = zibNow();
         g.things.push({ kind: "star", x: zib.x - W * 0.02, y: zib.y, a: 0 });
       }
@@ -298,7 +357,7 @@ const Drive = (() => {
         o.x += 160 * S * dt; o.y -= 520 * S * dt;
         return o.y > -90 * S;
       }
-      o.x -= speed * (o.kind === "ball" || o.kind === "fly" ? 1.15 : o.kind === "treasure" ? 0.75 : 1) * dt;
+      o.x -= speed * (o.tossed ? 1 : o.kind === "ball" || o.kind === "fly" ? 1.15 : o.kind === "treasure" ? 0.75 : 1) * dt;
       o.a += (o.kind === "ball" ? o.turn : 2) * dt;
       const near = Math.hypot(o.x - car.x, (o.y - car.y) * 1.15);
       if (o.kind === "star") {

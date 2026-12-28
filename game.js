@@ -443,9 +443,7 @@
     paintBuddy(); // new stars may be enough for a new part
     $("case-stars").textContent = run.stars;
     $("case-reading").textContent = run.reading;
-    const tools = Object.keys(run.tools).filter(k => run.tools[k]);
-    $("case-tools").style.display = tools.length ? "" : "none";
-    $("case-tools").innerHTML = tools.map(k => `<span>${Art.svg(k)}</span>${run.tools[k] > 1 ? `<b>${run.tools[k]}</b>` : ""}`).join("");
+    drawItems("case-tools", run.tools);
     paint("scene-next", "play");
     move("stage-car", -180);
     move("stage-penguin", 120);
@@ -484,6 +482,18 @@
     }, solo => startDrive(stop, solo));
   }
 
+  // The whole case along the top: places visited, the one now, a ? for each still to come, then Zib.
+  // here: has the car landed? Until then the place now is a ? too, as its picture would give the clue away
+  function drawMap(here) {
+    const { order, done } = save.run, line = i => `<i class="${i < done ? "gone" : ""}"></i>`;
+    $("map").innerHTML = order.map((stop, i) => {
+      const seen = i < done || (i === done && here);
+      return `<span class="${i < done ? "gone" : i === done ? "now" : ""}${seen ? "" : " hidden"}">` +
+        (seen ? Art.svg(Art.place(theCase.stops[stop].place)) : "<b>?</b>") + (i < done ? `<em>${Art.svg("yes")}</em>` : "") + `</span>${line(i)}`;
+    }).join("") + `<span class="zib">${Art.svg(Art.withPrize("zib", theCase.prizePic))}</span>`;
+    $("map").setAttribute("aria-label", `Place ${done + 1} of ${order.length}`);
+  }
+
   function askQuestions(stop) {
     const two = shuffle(stop.questions).slice(0, 2);
     const next = n => ask({
@@ -492,6 +502,13 @@
       trail: n
     }, () => n === 0 ? next(1) : finishStop());
     next(0);
+  }
+
+  // The special items caught in this case, hidden if there are none. Ones just caught spin in
+  function drawItems(id, have, caught = []) {
+    const kinds = Object.keys(have).filter(k => have[k]);
+    $(id).style.display = kinds.length ? "" : "none";
+    $(id).innerHTML = kinds.map(k => `<span class="${caught.includes(k) ? "caught" : ""}">${Art.svg(k)}</span>${have[k] > 1 ? `<b>${have[k]}</b>` : ""}`).join("");
   }
 
   function finishStop() {
@@ -545,6 +562,8 @@
     $("clue-ear").onclick = () => readClue($("clue-ear"));
     $("hint-ear").onclick = () => readHint($("hint-ear"));
     $("bubble").classList.remove("on");
+
+    drawMap(trail !== undefined);
 
     // Two footprints to find at each stop
     $("trail").classList.toggle("on", trail !== undefined);
@@ -680,6 +699,9 @@
     $("arrive-case").textContent = caseStars();
     $("arrive-reading").textContent = caseReading();
     $("reading-star").classList.toggle("on", solo);
+    const items = { ...save.run.tools };
+    tools.forEach(k => items[k]++);
+    drawItems("arrive-tools", items, tools);
     $("arrive-next").onclick = () => { Sound.tap(); askQuestions(stop); };
     show("arrive");
     Sound.win();

@@ -208,6 +208,11 @@ const Sound = (() => {
       air(t, 0.6, { vol: 0.16, from: 500, to: 2600, attack: 0.2 });
       air(t + 0.55, 0.6, { vol: 0.13, from: 2600, to: 450, attack: 0.04 });
     },
+    // Zib throws something: a little slide whistle going down
+    toss(t) {
+      tone(1050, t, 0.34, { to: 380, vol: 0.13, attack: 0.01, wet: 0.15 });
+      air(t, 0.2, { vol: 0.12, from: 1800, to: 500 });
+    },
     puff(t) {
       [0, 0.13, 0.26].forEach((d, i) => air(t + d, 0.17, { vol: 0.85 - i * 0.15, from: 1100 - i * 200, to: 220, kind: "lowpass", attack: 0.02 }));
     },
@@ -353,13 +358,15 @@ const Sound = (() => {
     const bus = ctx.createGain();
     bus.connect(music);
     duck(ducked);
-    const me = tune = { bus, next: ctx.currentTime + 0.15, step: 0, timer: 0 };
-    const s = TUNES[wanted], beat = 60 / s.speed / 2;
+    const me = tune = { bus, next: ctx.currentTime + 0.15, step: 0, timer: 0, pace: 1, goal: 1 };
+    const s = TUNES[wanted];
     const pitch = n => s.key * Math.pow(2, Math.floor(n / 7) + s.scale[((n % 7) + 7) % 7] / 12);
     const write = () => { // keep a third of a second of music written ahead
       if (!awake()) return;
       if (me.next < ctx.currentTime) me.next = ctx.currentTime + 0.05;
       while (me.next < ctx.currentTime + 0.35) {
+        me.pace += (me.goal - me.pace) * 0.35; // glides to a new tempo over a few notes
+        const beat = 60 / s.speed / 2 / me.pace;
         playStep(s, me.step++, me.next, beat, pitch, bus);
         me.next += beat;
       }
@@ -367,6 +374,9 @@ const Sound = (() => {
     me.timer = setInterval(write, 90);
     write();
   }
+
+  // 1 is the tune's own speed, 1.2 is a fifth faster
+  function tempo(times) { if (tune) tune.goal = times; }
 
   function playStep(s, step, at, beat, pitch, bus) {
     const bar = Math.floor(step / 8), i = step % 8, chord = s.chords[bar % s.chords.length], calm = s.calm;
@@ -384,7 +394,7 @@ const Sound = (() => {
   }
 
   const api = {
-    unlock, setMuted, duck, playMusic, stopMusic, engineStart, engineSet, engineStop,
+    unlock, setMuted, duck, playMusic, stopMusic, tempo, engineStart, engineSet, engineStop,
     suspend() { if (ctx) ctx.suspend().catch(() => {}); },
     get muted() { return muted; }
   };
