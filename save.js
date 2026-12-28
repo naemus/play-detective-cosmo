@@ -1,13 +1,20 @@
 /* Progress, kept on this device only. The game still plays if saving fails. */
 const Save = (() => {
-  const KEY = TRYING ? "space-detective-try" : "space-detective"; // trying a case never touches real progress
+  const KEY = TESTING ? "space-detective-test" : TRYING ? "space-detective-try" : "space-detective"; // trying a case or testing never touches real progress
   const PARTS = ["paint", "wheels", "fire"];
-  const fresh = { buddy: null, look: {}, owned: [], trophies: null, stars: 0, reading: 0, solved: 0, run: null };
+  const fresh = { buddy: null, look: {}, owned: [], trophies: null, stars: 0, reading: 0, solved: 0, chase: 0, tools: null, used: 0, run: null };
+  if (TESTING) Object.assign(fresh, { stars: 1500, reading: 25, tools: { gear: 2, wrench: 1, drill: 1 } });
+  const TOOLS = ["gear", "wrench", "drill"];
   // stars: ready to spend. look: the parts on the car, { paint, wheels, fire }. owned: bought parts, such as "paint:red"
+  // Earned over all cases, and never spent. chase: stars from the chases. reading: answers right first time with nothing
+  // read aloud. tools: special items caught from Zib, such as { gear: 1, wrench: 0, drill: 2 }
+  // used: how many of those special items have been spent in the garage
   // trophies: how many times each case was solved, such as { "red-hat": 2 }
-  // run: the case being played = { id: which case, order: [stop numbers], done, stars, reading, scenes: [used] }
+  // run: the case being played = { id: which case, order: [stop numbers], done, stars, reading, chase, tools, scenes: [used] }
 
   const count = n => Number.isInteger(n) && n >= 0;
+
+  const cleanTools = t => Object.fromEntries(TOOLS.map(k => [k, t && count(t[k]) ? t[k] : 0]));
 
   // Free parts are always owned; the car only wears parts that exist and are owned
   function clean(s) {
@@ -17,6 +24,13 @@ const Save = (() => {
     // Saves from before the trophy room: every solved case was the first one
     const won = s.trophies || { "red-hat": s.solved };
     s.trophies = Object.fromEntries(CASES.map(c => [c.id, count(won[c.id]) ? won[c.id] : 0]));
+    s.tools = cleanTools(s.tools);
+    if (!count(s.chase)) s.chase = 0;
+    s.used = count(s.used) ? Math.min(s.used, TOOLS.reduce((n, k) => n + s.tools[k], 0)) : 0;
+    if (s.run) { // a case begun before these were counted
+      s.run.tools = cleanTools(s.run.tools);
+      if (!count(s.run.chase)) s.run.chase = 0;
+    }
     return s;
   }
 

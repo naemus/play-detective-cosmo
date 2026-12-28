@@ -38,8 +38,10 @@ const Voice = (() => {
   }
 
   // Call straight from a tap. onWord gets the character position being spoken.
+  let spoken = 0; // how many times anything has been read aloud
   function speak(text, options = {}) {
     stop();
+    spoken++;
     Sound.duck(true);
     const { onEnd = () => {} } = options;
     options = { ...options, onEnd: () => { Sound.duck(false); onEnd(); } };
@@ -105,5 +107,5 @@ const Voice = (() => {
     synth.speak(u);
   }
 
-  return { speak, stop };
+  return { speak, stop, get spoken() { return spoken; } };
 })();

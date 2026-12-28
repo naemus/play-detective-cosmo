@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="Detective Cosmo">
   <link rel="icon" href="icon.png?v=c3867d86">
   <link rel="apple-touch-icon" href="icon.png?v=c3867d86">
-  <link rel="stylesheet" href="style.css?v=b8627399">
+  <link rel="stylesheet" href="style.css?v=45d4c960">
 </head>
 <body>
   <main id="game">
@@ -68,6 +68,7 @@
         <div class="bench-car" id="bench-car"></div>
         <div class="till">
           <div class="bank" id="bank-box" role="img" aria-label="Your stars"><span data-art="star"></span><b id="bank">0</b></div>
+          <div class="purse" id="purse" role="img"></div>
           <button class="buy" id="buy"></button>
         </div>
       </div>
@@ -111,6 +112,7 @@
         <div class="tally" id="scene-tally">
           <div class="count whole"><span data-art="caseStar"></span><b id="case-stars">0</b></div>
           <div class="count"><span data-art="readingStar"></span><b id="case-reading">0</b></div>
+          <div class="count" id="case-tools" role="img" aria-label="Special items from Zib"></div>
         </div>
         <button class="big-button fix" id="scene-fix" aria-label="Garage" data-art="fix"></button>
         <button class="big-button pulse" id="scene-next" aria-label="Next"></button>
@@ -118,6 +120,7 @@
     </section>
 
     <section class="screen" id="clue">
+      <div class="read-count" id="read-count" role="img" aria-label="Answers read alone in this case"><span data-art="readingStar"></span><b id="clue-reading">0</b></div>
       <div class="clue-card">
         <div class="readable" id="clue-text"></div>
         <button class="ear" id="clue-ear" aria-label="Read the clue" data-art="ear"></button>
@@ -130,6 +133,7 @@
           <button class="ear" id="hint-ear" aria-label="Read the hint" data-art="ear"></button>
         </div>
         <div class="trail" id="trail"><span data-art="footprint"></span><span data-art="footprint"></span></div>
+        <button class="big-button pulse" id="clue-next" aria-label="Next" data-art="play"></button>
       </div>
     </section>
 
@@ -153,7 +157,7 @@
       <div class="prizes">
         <div class="count"><span data-art="star"></span><b id="arrive-stars">0</b></div>
         <div class="count whole" role="img" aria-label="Stars in this case"><span data-art="caseStar"></span><b id="arrive-case">0</b></div>
-        <div class="reading-star" id="reading-star" role="img" aria-label="Reading star" data-art="readingStar"></div>
+        <div class="count" id="reading-star" role="img" aria-label="Answers read alone in this case"><span data-art="readingStar"></span><b id="arrive-reading">0</b></div>
         <button class="big-button" id="arrive-next" aria-label="Next" data-art="play"></button>
       </div>
     </section>
@@ -182,23 +186,24 @@
       </div>
     </div>
 
+    <div class="version" id="version" aria-hidden="true"></div>
     <button class="mute menu-button" id="menu-open" aria-label="Menu" data-art="pause"></button>
     <button class="mute" id="mute" aria-label="Sound effects"></button>
   </main>
 
   <script src="cases.js?v=0382d5c4"></script>
-  <script src="content.js?v=ffbb891a"></script>
+  <script src="content.js?v=c7a1d741"></script>
   <script src="gloss.js?v=accb6974"></script>
   <script src="art.js?v=5242feaa"></script>
   <script src="pictures.js?v=0b43f579"></script>
   <script src="voice/clips.js?v=5d23e8bb"></script>
-  <script src="sound.js?v=b63c29c1"></script>
-  <script src="audio.js?v=4ff9b138"></script>
+  <script src="sound.js?v=7b1c2675"></script>
+  <script src="audio.js?v=373a6b01"></script>
   <script src="world.js?v=6b1f0cfb"></script>
   <script src="scenery.js?v=f9f11ce1"></script>
   <script src="landscapes.js?v=af38411b"></script>
-  <script src="save.js?v=f59f7665"></script>
-  <script src="drive.js?v=48eb4e0d"></script>
-  <script src="game.js?v=52ade7d0"></script>
+  <script src="save.js?v=46c76ecf"></script>
+  <script src="drive.js?v=cb399e27"></script>
+  <script src="game.js?v=b6d90b24"></script>
 </body>
 </html>

@@ -18,6 +18,8 @@
   let theCase = CONTENT.cases.find(c => save.run && c.id === save.run.id) || CONTENT.cases[0];
   document.querySelectorAll("[data-art]").forEach(el => { el.innerHTML = Art.svg(el.dataset.art); });
 
+  $("version").textContent = "v" + VERSION;
+
   // Moving to another screen stops the voice and anything still waiting to happen
   let timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -38,13 +40,23 @@
   const PARTS = ["paint", "wheels", "fire"];
   const owns = (kind, part) => save.owned.includes(kind + ":" + part.id);
 
+  // What a part needs, what the child has of it, and how to draw it. Stars first.
+  const itemsLeft = () => Object.values(save.tools).reduce((a, b) => a + b, 0) - save.used;
+  const anyItem = () => `<span class="any">${Art.svg("gear")}${Art.svg("wrench")}</span>`; // any special item will do
+  const needs = p => [
+    { n: p.price, has: save.stars, pic: Art.svg("star"), says: "stars" },
+    { n: p.reads || 0, has: save.reading, pic: Art.svg("readingStar"), says: "answers read alone" },
+    { n: p.items || 0, has: itemsLeft(), pic: anyItem(), says: "special item" }
+  ].filter((x, i) => !i || x.n);
+  const canGet = p => needs(p).every(x => x.has >= x.n);
+
   function paintBuddy() {
     const b = save.buddy || "fox";
     ["title-car", "pick-car", "stage-car", "track-car", "landing-car"].forEach(id => paint(id, Art.carPic(b, save.look)));
     paint("clue-buddy", "buddy-" + b);
     paint("medal", "rank-" + CONTENT.ranks[rankAt(save.solved)].badge);
-    // A yellow dot on the garage button when there are enough stars for something new
-    const canBuy = PARTS.some(k => CONTENT.garage[k].some(p => !owns(k, p) && p.price <= save.stars));
+    // A yellow dot on the garage button when something new can be bought
+    const canBuy = PARTS.some(k => CONTENT.garage[k].some(p => !owns(k, p) && canGet(p)));
     document.querySelectorAll(".fix").forEach(x => x.classList.toggle("can-buy", canBuy));
   }
 
@@ -134,7 +146,7 @@
   function startCase(c) {
     theCase = c;
     const order = c.stops.map((_, i) => i);
-    save.run = { id: c.id, order: c.shuffle === false ? order : shuffle(order), done: 0, stars: 0, reading: 0, scenes: [] };
+    save.run = { id: c.id, order: c.shuffle === false ? order : shuffle(order), done: 0, stars: 0, reading: 0, chase: 0, tools: { gear: 0, wrench: 0, drill: 0 }, scenes: [] };
     Save.now();
     theft();
   }
@@ -187,7 +199,7 @@
   $("cases-prev").onclick = () => { Sound.tap(); page--; drawCases(); };
   $("cases-more").onclick = () => { Sound.tap(); page++; drawCases(); };
 
-  /* ---------- Garage: tap a part to try it on, then buy it with stars ---------- */
+  /* ---------- Garage: tap a part to try it on, then buy it ---------- */
 
   let tab = "paint", trying = null, leaveGarage, counting = 0;
   const back = $("garage-back"); // stays at the end of the row of parts
@@ -208,6 +220,8 @@
     paint("bench-car", Art.carPic(buddy, look, true));
     clearInterval(counting);
     $("bank").textContent = save.stars;
+    $("purse").innerHTML = `<span>${Art.svg("readingStar")}</span><b>${save.reading}</b>${anyItem()}<b>${itemsLeft()}</b>`;
+    $("purse").setAttribute("aria-label", `${save.reading} answers read alone, ${itemsLeft()} special items`);
     $("bank-box").classList.remove("spend");
     $("bank-box").querySelectorAll("i").forEach(x => x.remove());
     document.querySelectorAll(".tab").forEach(t => {
@@ -216,11 +230,15 @@
       t.innerHTML = Art.svg(k === "paint" ? Art.carPic(buddy, look) : k + "-" + look[k]);
     });
 
-    const buy = $("buy"), short = trying && trying.price > save.stars;
+    const buy = $("buy"), short = trying && !canGet(trying);
     buy.className = "buy" + (!trying ? " off" : short ? " not-yet" : "");
     if (trying) {
-      buy.innerHTML = (short ? `<span class="fill" style="width:${save.stars / trying.price * 100}%"></span>` : "") + Art.svg("star") + `<b>${trying.price}</b>`;
-      buy.setAttribute("aria-label", short ? `Needs ${trying.price} stars` : `Buy for ${trying.price} stars`);
+      // Grey and filling up until everything is there. What is still missing glows
+      const list = needs(trying), full = Math.min(...list.map(x => x.has / x.n));
+      buy.classList.toggle("two", list.length > 1);
+      buy.innerHTML = (short ? `<span class="fill" style="width:${full * 100}%"></span>` : "") +
+        list.map(x => `<span class="need${x.has < x.n ? " lack" : ""}">${x.pic}<b>${x.n}</b></span>`).join("");
+      buy.setAttribute("aria-label", (short ? "Needs " : "Buy for ") + list.map(x => `${x.n} ${x.says}`).join(" and "));
     }
 
     const box = $("parts");
@@ -231,7 +249,7 @@
       b.style.animation = "none";
       b.innerHTML = `<div class="pic">${Art.svg(tab === "paint" ? Art.carPic(buddy, { ...look, paint: part.id }) : tab + "-" + part.id)}</div>`;
       b.append(part.name);
-      b.insertAdjacentHTML("beforeend", have ? `<div class="cost have">${Art.svg("yes")}</div>` : `<div class="cost">${Art.svg("star")}${part.price}</div>`);
+      b.insertAdjacentHTML("beforeend", have ? `<div class="cost have">${Art.svg("yes")}</div>` : needs(part).map(x => `<div class="cost">${x.pic}${x.n}</div>`).join(""));
       b.onclick = () => {
         Sound.tap();
         trying = have ? null : part;
@@ -264,9 +282,13 @@
   });
   $("buy").onclick = () => {
     if (!trying) return;
-    if (trying.price > save.stars) return Sound.hmm();
-    const { price } = trying;
+    if (!canGet(trying)) {
+      $("buy").querySelectorAll(".lack").forEach(x => { x.classList.remove("look"); void x.offsetWidth; x.classList.add("look"); });
+      return Sound.hmm();
+    }
+    const { price, items = 0 } = trying;
     save.stars -= price;
+    save.used += items;
     save.owned.push(tab + ":" + trying.id);
     save.look[tab] = trying.id;
     trying = null;
@@ -399,6 +421,9 @@
     paintBuddy(); // new stars may be enough for a new part
     $("case-stars").textContent = run.stars;
     $("case-reading").textContent = run.reading;
+    const tools = Object.keys(run.tools).filter(k => run.tools[k]);
+    $("case-tools").style.display = tools.length ? "" : "none";
+    $("case-tools").innerHTML = tools.map(k => `<span>${Art.svg(k)}</span>${run.tools[k] > 1 ? `<b>${run.tools[k]}</b>` : ""}`).join("");
     paint("scene-next", "play");
     move("stage-car", -180);
     move("stage-penguin", 120);
@@ -421,11 +446,15 @@
   /* ---------- One stop: travel clue, drive, two questions ---------- */
 
   // Earned at this stop; only added to the save when the stop is finished
-  let got = { stars: 0, reading: 0 };
+  // stars: from the chase, special items included. reading: right first time with nothing read aloud. tools: special items
+  const READING_STARS = 5;
+  let got = { stars: 0, reading: 0, tools: [] };
+  const caseReading = () => save.run.reading + got.reading;
+  const caseStars = () => save.run.stars + got.stars + got.reading * READING_STARS;
 
   function startStop() {
     const run = save.run, stop = theCase.stops[run.order[run.done]];
-    got = { stars: 0, reading: 0 };
+    got = { stars: 0, reading: 0, tools: [] };
     const travel = pick(stop.travel);
     ask({
       ...travel,
@@ -445,10 +474,14 @@
 
   function finishStop() {
     const run = save.run;
-    run.stars += got.stars;
-    run.reading += got.reading;
-    save.stars += got.stars;
-    save.reading += got.reading;
+    const stars = got.stars + got.reading * READING_STARS;
+    run.stars += stars;
+    save.stars += stars;
+    for (const total of [run, save]) {
+      total.chase += got.stars;
+      total.reading += got.reading;
+      got.tools.forEach(k => total.tools[k]++);
+    }
     run.done++;
     if (run.done < run.order.length) {
       Save.now();
@@ -462,12 +495,32 @@
     }
   }
 
-  // Show a clue or question. The first card is the right one; onSolved(true) if read without the ear.
+  // "+5" and a burst of stars out of the right answer
+  function reward(card) {
+    const plus = document.createElement("div");
+    plus.className = "plus";
+    plus.innerHTML = `+${READING_STARS}${Art.svg("star")}`;
+    card.append(plus);
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement("div"), a = i * Math.PI / 4;
+      s.className = "spark";
+      s.innerHTML = Art.svg("star");
+      s.style.setProperty("--x", Math.cos(a) * 150 + "px");
+      s.style.setProperty("--y", Math.sin(a) * 130 + "px");
+      card.append(s);
+    }
+  }
+
+  // Show a clue or question. The first card is the right one; onSolved(true) if right first time with nothing read aloud.
   function ask({ text, cards, hint, newWord, trail }, onSolved) {
-    let usedEar = false;
+    const before = Voice.spoken; // any reading aloud, of the clue, a word or the hint, counts as help
+    let missed = false;
+    $("clue-next").classList.remove("on");
+    $("clue-reading").textContent = caseReading();
+    $("read-count").classList.remove("up");
     const readClue = readable($("clue-text"), text, newWord);
     const readHint = readable($("hint-text"), hint);
-    $("clue-ear").onclick = () => { usedEar = true; readClue($("clue-ear")); };
+    $("clue-ear").onclick = () => readClue($("clue-ear"));
     $("hint-ear").onclick = () => readHint($("hint-ear"));
     $("bubble").classList.remove("on");
 
@@ -490,6 +543,7 @@
         Voice.stop();
         if (card !== cards[0]) {
           Sound.hmm();
+          missed = true;
           b.classList.add("wrong");
           $("bubble").classList.add("on");
           return;
@@ -498,8 +552,16 @@
         b.classList.add("right");
         box.classList.add("done");
         if (trail !== undefined) prints[trail].classList.add("found");
-        if (!usedEar) got.reading++;
-        later(() => onSolved(!usedEar), 1300);
+        const alone = !missed && Voice.spoken === before;
+        if (alone) {
+          got.reading++;
+          Sound.bonus();
+          reward(b);
+          later(() => { $("clue-reading").textContent = caseReading(); $("read-count").classList.add("up"); }, 600);
+        }
+        // Stay here for as long as they like, to listen or read it again
+        later(() => $("clue-next").classList.add("on"), 700);
+        $("clue-next").onclick = () => { $("clue-next").onclick = null; Sound.tap(); onSolved(alone); };
       };
       box.append(b);
     });
@@ -519,7 +581,7 @@
     paint("track-end", Art.place(place));
     const showStars = n => {
       $("drive-stars").textContent = n;                  // this chase
-      $("drive-case").textContent = save.run.stars + n;  // the whole case so far
+      $("drive-case").textContent = caseStars() + n;  // the whole case so far
     };
     showStars(0);
     $("hand").classList.add("on");
@@ -532,7 +594,7 @@
       onSteer: () => $("hand").classList.remove("on"),
       onStar: showStars,
       onProgress: p => { $("track-car").style.left = p * 100 + "%"; },
-      onDone: stars => arrive(stop, stars, solo)
+      onDone: (stars, tools) => arrive(stop, stars, tools, solo)
     });
     Sound.playMusic(scene);
     if (document.hidden || menuOpen()) pauseDrive();
@@ -586,13 +648,15 @@
   // End game goes to the title. The case is kept, from the last finished stop.
   $("end").onclick = () => { Sound.tap(); closeMenu(); paintBuddy(); show("title"); };
 
-  function arrive(stop, stars, solo) {
+  function arrive(stop, stars, tools, solo) {
     got.stars = stars;
+    got.tools = tools;
     readable($("arrive-text"), CONTENT.places[stop.place].arrive);
     paint("landing-place", Art.place(stop.place));
     paint("landing-zib", Art.withPrize(pick(["zib", "zib-laugh", "zib-tongue", "zib-oops"]), theCase.prizePic));
     $("arrive-stars").textContent = stars;
-    $("arrive-case").textContent = save.run.stars + stars;
+    $("arrive-case").textContent = caseStars();
+    $("arrive-reading").textContent = caseReading();
     $("reading-star").classList.toggle("on", solo);
     $("arrive-next").onclick = () => { Sound.tap(); askQuestions(stop); };
     show("arrive");
@@ -613,7 +677,7 @@
     Sound.tap();
     const many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
     sayGrown("Start fresh?", `This clears the stars, trophies, rank and garage parts on this device, and any case being played. ` +
-      `Now: ${many(save.stars, "star")} to spend, ${many(save.solved, "case")} solved. It cannot be undone.`, "Keep playing", true);
+      `Now: ${many(save.stars, "star")} and ${many(itemsLeft(), "special item")} to spend, ${many(save.solved, "case")} solved, ${many(save.reading, "answer")} read alone. It cannot be undone.`, "Keep playing", true);
     $("grown").classList.add("on");
   };
   $("grown-back").onclick = () => { Sound.tap(); letGo(); $("grown").classList.remove("on"); };

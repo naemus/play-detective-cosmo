@@ -5,6 +5,11 @@
   with the case builder: http://localhost:8080/builder.html on the PC.
 */
 const TRYING = typeof location === "undefined" ? null : new URLSearchParams(location.search).get("try");
+// The test link, ?test: its own progress with plenty to spend, and Zib does several tricks in every chase
+const TESTING = typeof location !== "undefined" && new URLSearchParams(location.search).has("test");
+
+// The tiny number in the bottom left corner. Add 1 whenever the game changes.
+const VERSION = 2;
 
 const CONTENT = {
   places: {
@@ -25,30 +30,32 @@ const CONTENT = {
     { id: "puppy",   name: "Rusty Puppy" }
   ],
 
-  // The garage. Prices are in stars; a full case earns about 40 without steering, and up to about 170. The first of each row is free.
+  // The garage. The first of each row is free.
+  // price: stars, which are spent. reads: also needs this many answers read alone, ever (not spent).
+  // items: also costs this many special items from Zib, of any kind (spent).
   // Names can be changed, but the id must match a drawing in art.js.
   garage: {
     text: "Make your car look cool!",
     paint: [
       { id: "teal",  name: "Teal",  price: 0 },
-      { id: "red",   name: "Red",   price: 20 },
-      { id: "gold",  name: "Gold",  price: 40 },
-      { id: "tiger", name: "Tiger", price: 60 },
-      { id: "space", name: "Space", price: 100 }
+      { id: "red",   name: "Red",   price: 40 },
+      { id: "gold",  name: "Gold",  price: 80 },
+      { id: "tiger", name: "Tiger", price: 120, reads: 10 },
+      { id: "space", name: "Space", price: 200, items: 1 }
     ],
     wheels: [
       { id: "round",  name: "Round",  price: 0 },
-      { id: "moon",   name: "Moon",   price: 20 },
-      { id: "star",   name: "Star",   price: 40 },
-      { id: "flower", name: "Flower", price: 60 },
-      { id: "donut",  name: "Donut",  price: 80 }
+      { id: "moon",   name: "Moon",   price: 40 },
+      { id: "star",   name: "Star",   price: 80 },
+      { id: "flower", name: "Flower", price: 120, reads: 20 },
+      { id: "donut",  name: "Donut",  price: 200, items: 1 }
     ],
     fire: [
       { id: "fire",    name: "Fire",    price: 0 },
-      { id: "slime",   name: "Slime",   price: 30 },
-      { id: "ice",     name: "Ice",     price: 50 },
-      { id: "heart",   name: "Heart",   price: 80 },
-      { id: "rainbow", name: "Rainbow", price: 120 }
+      { id: "slime",   name: "Slime",   price: 50 },
+      { id: "ice",     name: "Ice",     price: 90 },
+      { id: "heart",   name: "Heart",   price: 140, reads: 30 },
+      { id: "rainbow", name: "Rainbow", price: 250, items: 1 }
     ]
   },
 

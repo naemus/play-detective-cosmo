@@ -152,6 +152,11 @@ const Sound = (() => {
       [523, 659, 784, 1047].forEach((f, i) => xylophone(f, t + i * 0.09, 0.3));
       [262, 330, 392].forEach(f => tone(f, t + 0.27, 0.8, { type: "triangle", vol: 0.07, attack: 0.05, wet: 0.3 }));
     },
+    // Little bells for reading alone
+    bonus(t) {
+      [1319, 1568, 2093, 2637].forEach((f, i) => tone(f, t + 0.42 + i * 0.085, 0.9 - i * 0.1, { vol: 0.13, attack: 0.003, wet: 0.45 }));
+      air(t + 0.42, 0.5, { vol: 0.05, from: 6000, to: 10000, q: 3 });
+    },
     // A kind "hm-mm?" that goes up at the end
     hmm(t) {
       mouth(t, 0.26, { from: 210, to: 185, open: [280, 900], vol: 1.1 });
@@ -163,6 +168,45 @@ const Sound = (() => {
       o.frequency.cancelScheduledValues(t);
       o.frequency.setValueCurveAtTime(Float32Array.from({ length: 60 }, (_, i) => 175 + 110 * Math.sin(i * 0.75) * Math.exp(-i / 22)), t, 0.58);
       air(t, 0.16, { vol: 0.9, from: 420, to: 90, kind: "lowpass" });
+    },
+    // A star falls out: two notes stepping down
+    loseStar(t) {
+      xylophone(988, t + 0.16, 0.34);
+      xylophone(659, t + 0.28, 0.34);
+      tone(659, t + 0.28, 0.3, { type: "triangle", vol: 0.1, to: 494, attack: 0.004 });
+    },
+    // Zib sticks out his tongue: Pfffbbbt!
+    raspberry(t) {
+      t += 0.25; // after the lost star
+      const length = 1.25, vol = 0.23, out = ctx.createGain(), flap = ctx.createGain(), lips = ctx.createOscillator(), depth = ctx.createGain();
+      out.gain.setValueAtTime(0.0001, t + 0.1); // held at full strength, then a quick stop
+      out.gain.exponentialRampToValueAtTime(vol, t + 0.13);
+      out.gain.linearRampToValueAtTime(vol * 0.75, t + length - 0.1);
+      out.gain.exponentialRampToValueAtTime(0.0001, t + 0.1 + length);
+      out.connect(effects);
+      flap.gain.value = 0.5;
+      depth.gain.value = 0.5;
+      lips.type = "square"; // the lips flapping, slower toward the end
+      lips.frequency.setValueAtTime(34, t);
+      lips.frequency.linearRampToValueAtTime(19, t + 0.1 + length);
+      lips.connect(depth).connect(flap.gain);
+      const buzz = ctx.createOscillator(), low = ctx.createBiquadFilter(), spit = ctx.createBufferSource(), high = ctx.createBiquadFilter(), soft = ctx.createGain();
+      buzz.type = "sawtooth";
+      buzz.frequency.setValueAtTime(150, t);
+      buzz.frequency.exponentialRampToValueAtTime(82, t + 0.1 + length);
+      low.type = "lowpass"; low.frequency.value = 950;
+      spit.buffer = hiss; spit.loop = true;
+      high.type = "bandpass"; high.frequency.value = 1900; high.Q.value = 0.7;
+      soft.gain.value = 0.35;
+      buzz.connect(low).connect(flap);
+      spit.connect(high).connect(soft).connect(flap);
+      flap.connect(out);
+      for (const s of [lips, buzz, spit]) { s.start(t + 0.1); s.stop(t + 0.12 + length); }
+    },
+    // Whoosh, round he goes
+    trick(t) {
+      air(t, 0.6, { vol: 0.16, from: 500, to: 2600, attack: 0.2 });
+      air(t + 0.55, 0.6, { vol: 0.13, from: 2600, to: 450, attack: 0.04 });
     },
     puff(t) {
       [0, 0.13, 0.26].forEach((d, i) => air(t + d, 0.17, { vol: 0.85 - i * 0.15, from: 1100 - i * 200, to: 220, kind: "lowpass", attack: 0.02 }));

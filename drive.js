@@ -13,6 +13,8 @@ const Drive = (() => {
   const TREASURE_STARS = 10;     // what each is worth
   const FLY_SIZE = { "fly-gull": 126, "fly-blackbird": 76, "fly-weaver": 80, "fly-balloon": 100 }; // the aliens are 112
   const MOOD_EVERY = [3, 6];     // Zib changes his face this many seconds apart
+  const TRICK_CHANCE = TREASURE_CHANCE * 2; // how likely Zib is to do a barrel roll or a loop in a chase
+  const TRICK_SECONDS = 1.2;
 
   let g, ctx, W, H, S, dpr, raf = 0, last = 0;
 
@@ -31,7 +33,7 @@ const Drive = (() => {
     g.canvas.height = Math.round(H * dpr);
     if (oldW && g.car) { // the iPad was turned: keep everything in the same relative spot
       const fx = W / oldW, fy = H / oldH;
-      [g.car, g.aim, ...g.things, ...g.bits].forEach(o => { o.x *= fx; o.y *= fy; if (o.h) { o.h *= fy; o.w *= fy; } });
+      [g.car, g.aim, ...g.things, ...g.bits, ...g.lost].forEach(o => { o.x *= fx; o.y *= fy; if (o.h) { o.h *= fy; o.w *= fy; } });
     }
     // Paint the backdrop once at this size; the drive just slides it along
     const sc = g.look;
@@ -49,7 +51,7 @@ const Drive = (() => {
   function start(options) {
     stop();
     W = H = 0;
-    g = { ...options, t: 0, stars: 0, run: 0, things: [], bits: [], pops: [],
+    g = { ...options, t: 0, stars: 0, tools: [], run: 0, things: [], bits: [], pops: [], lost: [], trick: null, trickAt: TESTING ? 3 : Math.random() < TRICK_CHANCE ? 5 + Math.random() * 20 : Infinity, tricks: 0,
           treasureAt: Math.random() < TREASURE_CHANCE ? 8 + Math.random() * 14 : Infinity, nextStar: 0.8, nextRock: 2.5,
           look: Scenery.scenes[options.scene], mood: "", moodUntil: 0, nextMood: 2, nextSmoke: 1.2, puffs: 0,
           bumpT: 0, paused: false, pointer: null, landed: false };
@@ -84,7 +86,7 @@ const Drive = (() => {
     const r = g.canvas.getBoundingClientRect();
     // Sit a little above and ahead of the finger, so the hand does not hide the car
     const lift = e.pointerType === "touch" ? 45 * S : 0;
-    g.aim.x = clamp(e.clientX - r.left + lift, W * 0.1, W * 0.68);
+    g.aim.x = clamp(e.clientX - r.left + lift, W * 0.1, Math.min(W * 0.68, W * 0.88 - 205 * S));
     g.aim.y = clamp(e.clientY - r.top - lift, H * 0.16, H * 0.92);
   }
 
@@ -115,6 +117,37 @@ const Drive = (() => {
   // Zib flies higher when there are things on the ground
   const zibY = t => H * (g.look.ground ? 0.43 + 0.19 * Math.sin(t * 0.9) + 0.05 * Math.sin(t * 2.3)
                                        : 0.54 + 0.27 * Math.sin(t * 0.9) + 0.06 * Math.sin(t * 2.3));
+
+  // A loop needs room above him. Without it, he does a barrel roll on the spot.
+  function startTrick() {
+    const top = Math.min(...[0, 0.3, 0.6, 0.9, 1.2].map(d => zibY(g.t + d)));
+    const high = Math.min(95 * S, (top - H * 0.15) / 2);
+    const room = high > 55 * S;
+    if (TESTING && g.tricks % 2 && !room) return; // the test link takes turns: roll, loop, roll, loop
+    g.trick = { from: g.t, loop: room && (TESTING ? g.tricks % 2 === 1 : Math.random() < 0.5), high };
+    g.tricks++;
+    g.trickAt = TESTING ? g.t + 5 : Infinity;
+    Sound.trick();
+  }
+
+  // Where Zib is, how far he is turned, and flip: 1 upright, -1 upside down.
+  // Whatever he is doing, he keeps a gap ahead of the car.
+  function zibNow() {
+    const { t, trick } = g, zib = { x: W * 0.88, y: zibY(t), turn: Math.sin(t * 3) * 0.12, flip: 1 };
+    if (trick) {
+      const p = clamp((t - trick.from) / TRICK_SECONDS, 0, 1), ease = p * p * (3 - 2 * p), a = ease * Math.PI * 2;
+      if (trick.loop) {
+        zib.x += Math.sin(a) * (a < Math.PI ? 36 : 75) * S; // less room on the right, by the edge of the screen
+        zib.y -= trick.high * (1 - Math.cos(a));
+        zib.turn -= a;
+      } else {
+        zib.flip = Math.cos(a * 2); // over and over, twice
+        zib.y -= Math.sin(ease * Math.PI) * 34 * S;
+      }
+    }
+    zib.x = Math.max(zib.x, g.car.x + 205 * S);
+    return zib;
+  }
   const sprite = (name, width = 200 * S) => Art.sprite(name, width * dpr);
 
   function setMood(mood, seconds) {
@@ -123,6 +156,7 @@ const Drive = (() => {
     g.nextMood = g.moodUntil + between(MOOD_EVERY);
     if (mood === "laugh") Sound.giggle();
     if (mood === "cry") Sound.boohoo();
+    if (mood === "tongue") Sound.raspberry();
   }
 
   function addObstacle() {
@@ -149,7 +183,15 @@ const Drive = (() => {
     g.run = 0;
     Sound.bump();
     burst(x, y, g.look.dust, 16);
-    if (g.t > g.moodUntil) setMood("laugh", 1.6); // Zib thinks bumps are funny
+    if (g.stars > 0) { // a star is knocked out of the car, but never below zero
+      const { car } = g;
+      g.stars--;
+      g.lost.push({ x: car.x, y: car.y - 40 * S, vx: -190 * S, vy: -520 * S, a: 0, life: 1.5 });
+      g.pops.push({ x: car.x, y: car.y - 80 * S, life: 1, text: "-1", small: true });
+      Sound.loseStar();
+      g.onStar(g.stars);
+    }
+    setMood(Math.random() < 0.5 ? "laugh" : "tongue", 1.6); // Zib thinks bumps are funny
   }
 
   function frame(now) {
@@ -179,6 +221,7 @@ const Drive = (() => {
       if (g.look.ground) { aim.x = landing > 1.7 ? W * 1.5 : W * 0.45; aim.y = ground() - 85 * S; }
       else { aim.x = W * 0.72; aim.y = H * 0.54; }
     } else {
+      if (g.t > g.trickAt && landing < -2 && Math.abs(g.treasureAt - g.t) > 2) startTrick();
       if (g.t > g.treasureAt) {
         g.treasureAt = Infinity;
         g.nextStar = g.t + 1; // room to see it
@@ -188,7 +231,8 @@ const Drive = (() => {
       }
       if (g.t > g.nextStar) {
         g.nextStar += STAR_EVERY;
-        g.things.push({ kind: "star", x: W * 0.86, y: zibY(g.t), a: 0 });
+        const zib = zibNow();
+        g.things.push({ kind: "star", x: zib.x - W * 0.02, y: zib.y, a: 0 });
       }
       if (g.t > g.nextRock && landing < -2) {
         g.nextRock += OBSTACLE_EVERY * (0.8 + Math.random() * 0.4);
@@ -225,10 +269,12 @@ const Drive = (() => {
     }
 
     // Zib's face
+    if (g.trick && g.t > g.trick.from + TRICK_SECONDS) g.trick = null;
     if (g.mood && g.t > g.moodUntil) g.mood = "";
     if (landing < 0 && g.t > g.nextMood) setMood(["laugh", "cry", "tongue", "laugh", "oops"][Math.floor(Math.random() * 5)], 1.5 + Math.random());
     if (g.mood === "cry" && Math.random() < dt * 14) {
-      g.bits.push({ x: W * 0.88 + (Math.random() * 60 - 30) * S, y: zibY(g.t), vx: -90 * S, vy: 150 * S, life: 0.8, full: 0.8, r: 6 * S, color: "#5cc8ff" });
+      const zib = zibNow();
+      g.bits.push({ x: zib.x + (Math.random() * 60 - 30) * S, y: zib.y, vx: -90 * S, vy: 150 * S, life: 0.8, full: 0.8, r: 6 * S, color: "#5cc8ff" });
     }
 
     Sound.engineSet(clamp(Math.abs(car.vy) / 500, 0, 1));
@@ -256,6 +302,7 @@ const Drive = (() => {
         if (Math.random() < dt * 12) g.bits.push({ x: o.x + (Math.random() - 0.5) * 90 * S, y: o.y + (Math.random() - 0.5) * 90 * S, vx: 0, vy: -30 * S, life: 0.6, full: 0.6, r: 4 * S, color: "#fff6b8" });
         if (near < 105 * S) {
           g.stars += TREASURE_STARS;
+          g.tools.push(o.pic);
           g.pops.push({ x: o.x, y: o.y, life: 1.4 });
           burst(o.x, o.y, "#ffd52e", 26);
           Sound.jackpot();
@@ -272,7 +319,7 @@ const Drive = (() => {
         } else if (o.kind === "fly") {
           if (free && near < 42 * S + o.wide * 0.36) { o.away = 0.01; bump(o.x, o.y); }
         } else if (free && near < 80 * S) {
-          bump(o.x, o.y); // it bursts, nothing is lost
+          bump(o.x, o.y); // it bursts
           return false;
         }
         if (o.x < -90 * S) return false;
@@ -285,13 +332,18 @@ const Drive = (() => {
       return b.life > 0;
     });
 
+    g.lost = g.lost.filter(o => { // up out of the car, then tumbling away
+      o.x += o.vx * dt; o.y += o.vy * dt; o.vy += 1300 * S * dt; o.a += 9 * dt;
+      return (o.life -= dt) > 0;
+    });
+
     g.pops = g.pops.filter(p => { p.y -= 70 * S * dt; return (p.life -= dt) > 0; });
 
     g.onProgress(clamp(g.t / (DRIVE_SECONDS + LANDING_SECONDS), 0, 1));
     if (landing > LANDING_SECONDS) {
-      const { onDone, stars } = g;
+      const { onDone, stars, tools } = g;
       stop();
-      onDone(stars);
+      onDone(stars, tools);
     }
   }
 
@@ -374,7 +426,7 @@ const Drive = (() => {
         ctx.fill();
       };
       shadow(car.x, car.y, 92 * S);
-      if (landing === 0) shadow(W * 0.88, zibY(t), 80 * S);
+      if (landing === 0) { const zib = zibNow(); shadow(zib.x, zib.y, 80 * S); }
       for (const o of g.things) if (o.kind !== "star" && !o.away) shadow(o.x, o.y, o.kind === "block" ? o.w * 0.55 : (o.wide || 90 * S) * 0.4);
       ctx.globalAlpha = 1;
     }
@@ -420,7 +472,14 @@ const Drive = (() => {
     // Zib stays just ahead, then zips off at the end
     const away = landing * landing * W * 1.5;
     const giggle = g.mood === "laugh" ? Math.sin(t * 34) * 7 * S : 0;
-    put(Art.withPrize(g.mood ? "zib-" + g.mood : "zib", g.prize), W * 0.88 + away, zibY(t) - away * 0.3 + giggle, 175 * S, Math.sin(t * 3) * 0.12);
+    const zib = zibNow(), face = sprite(Art.withPrize(g.mood ? "zib-" + g.mood : "zib", g.prize)), zw = 175 * S;
+    const flip = Math.abs(zib.flip) < 0.12 ? 0.12 * (zib.flip < 0 ? -1 : 1) : zib.flip; // never quite edge-on, so he does not blink out
+    ctx.save();
+    ctx.translate(zib.x + away, zib.y - away * 0.3 + giggle);
+    ctx.rotate(zib.turn);
+    ctx.scale(1, flip);
+    ctx.drawImage(face.canvas, -zw / 2, -zw * face.ratio / 2, zw, zw * face.ratio);
+    ctx.restore();
 
     for (const b of g.bits) {
       ctx.globalAlpha = b.life / b.full * (b.grow ? 0.75 : 1);
@@ -458,16 +517,22 @@ const Drive = (() => {
     ctx.drawImage(s.canvas, -cw / 2, -cw * s.ratio / 2, cw, cw * s.ratio);
     ctx.restore();
 
-    for (const p of g.pops) { // "+10"
+    for (const o of g.lost) {
+      ctx.globalAlpha = Math.min(1, o.life * 2);
+      put("star", o.x, o.y, 62 * S, o.a);
+    }
+
+    for (const p of g.pops) { // "+10", or "-1" after a bump
+      const text = p.text || "+" + TREASURE_STARS;
       ctx.globalAlpha = Math.min(1, p.life * 2);
-      ctx.font = `800 ${Math.round(76 * S)}px ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif`;
+      ctx.font = `800 ${Math.round((p.small ? 54 : 76) * S)}px ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", sans-serif`;
       ctx.textAlign = "center";
       ctx.lineWidth = 12 * S;
       ctx.lineJoin = "round";
       ctx.strokeStyle = "#1d1b4b";
-      ctx.fillStyle = "#ffd52e";
-      ctx.strokeText("+" + TREASURE_STARS, p.x, p.y);
-      ctx.fillText("+" + TREASURE_STARS, p.x, p.y);
+      ctx.fillStyle = p.small ? "#ff9db0" : "#ffd52e";
+      ctx.strokeText(text, p.x, p.y);
+      ctx.fillText(text, p.x, p.y);
     }
     ctx.globalAlpha = 1;
   }
