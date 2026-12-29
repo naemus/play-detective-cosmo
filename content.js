@@ -9,7 +9,7 @@ const TRYING = typeof location === "undefined" ? null : new URLSearchParams(loca
 const TESTING = typeof location !== "undefined" && new URLSearchParams(location.search).has("test");
 
 // The tiny number in the bottom left corner. Add 1 whenever the game changes.
-const VERSION = 20;
+const VERSION = 21;
 
 const CONTENT = {
   places: {
@@ -39,23 +39,23 @@ const CONTENT = {
     paint: [
       { id: "teal",  name: "Teal",  price: 0 },
       { id: "red",   name: "Red",   price: 40 },
-      { id: "gold",  name: "Gold",  price: 80 },
-      { id: "tiger", name: "Tiger", price: 120, reads: 10 },
-      { id: "space", name: "Space", price: 200, items: 1 }
+      { id: "gold",  name: "Gold",  price: 160 },
+      { id: "tiger", name: "Tiger", price: 240, reads: 10 },
+      { id: "space", name: "Space", price: 400, items: 1 }
     ],
     wheels: [
       { id: "round",  name: "Round",  price: 0 },
       { id: "moon",   name: "Moon",   price: 40 },
-      { id: "star",   name: "Star",   price: 80 },
-      { id: "flower", name: "Flower", price: 120, reads: 20 },
-      { id: "donut",  name: "Donut",  price: 200, items: 1 }
+      { id: "star",   name: "Star",   price: 160 },
+      { id: "flower", name: "Flower", price: 240, reads: 20 },
+      { id: "donut",  name: "Donut",  price: 400, items: 1 }
     ],
     fire: [
       { id: "fire",    name: "Fire",    price: 0 },
       { id: "slime",   name: "Slime",   price: 50 },
-      { id: "ice",     name: "Ice",     price: 90 },
-      { id: "heart",   name: "Heart",   price: 140, reads: 30 },
-      { id: "rainbow", name: "Rainbow", price: 250, items: 1 }
+      { id: "ice",     name: "Ice",     price: 180 },
+      { id: "heart",   name: "Heart",   price: 280, reads: 30 },
+      { id: "rainbow", name: "Rainbow", price: 500, items: 1 }
     ]
   },
 

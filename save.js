@@ -3,7 +3,7 @@ const Save = (() => {
   const KEY = TESTING ? "space-detective-test" : TRYING ? "space-detective-try" : "space-detective"; // trying a case or testing never touches real progress
   const PARTS = ["paint", "wheels", "fire"];
   const fresh = { buddy: null, look: {}, owned: [], trophies: null, stars: 0, reading: 0, solved: 0, chase: 0, tools: null, used: 0, noTrick: 0, sinceDouble: 9, run: null };
-  if (TESTING) Object.assign(fresh, { stars: 1500, reading: 25, tools: { gear: 2, wrench: 1, drill: 1 } });
+  if (TESTING) Object.assign(fresh, { stars: 3000, reading: 25, tools: { gear: 2, wrench: 1, drill: 1 } });
   const TOOLS = ["gear", "wrench", "drill"];
   // stars: ready to spend. look: the parts on the car, { paint, wheels, fire }. owned: bought parts, such as "paint:red"
   // Earned over all cases, and never spent. chase: stars from the chases. reading: answers right first time with nothing
