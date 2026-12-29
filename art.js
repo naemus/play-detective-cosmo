@@ -304,8 +304,21 @@ const Art = (() => {
   }
   const has = name => Object.prototype.hasOwnProperty.call(pics, name);
 
+  // The picture for an answer, or "": "Cat", "cat" and "a cat" share one
+  const answer = label => {
+    const name = String(label || "").trim().toLowerCase(), bare = name.replace(/^(a|an|the) /, "");
+    return [name, bare].find(n => has(n) && !BUTTONS.has(n)) || "";
+  };
+  // The pictures for a question's answers: all of them, or none if any answer has no picture, so the cards always match
+  const answers = labels => {
+    const pics = labels.map(answer);
+    return pics.every(Boolean) ? pics : pics.map(() => "");
+  };
+
   // White symbols on buttons stay plain
   const PLAIN = new Set(["fix", "back", "play", "again", "pause", "home", "yes", "no", "soundOn", "soundOff", "ear", "prize-none"]);
+  // Pictures for the game's own buttons and signs, which are never an answer: "Yes" is a word, not a tick
+  const BUTTONS = new Set([...PLAIN, "hand", "pin", "gate"]);
   const lit = {};
   let ids = 0;
   function svg(name) {
@@ -333,7 +346,7 @@ const Art = (() => {
   }
 
   return {
-    svg, sprite, INK, carPic, fires, withPrize, has,
+    svg, sprite, INK, carPic, fires, withPrize, has, answer, answers,
     names: () => Object.keys(pics),
     prizes: Object.keys(prizes),
     faces: { eye, eyes, cheeks, smile, nose, both },

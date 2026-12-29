@@ -9,7 +9,7 @@ const TRYING = typeof location === "undefined" ? null : new URLSearchParams(loca
 const TESTING = typeof location !== "undefined" && new URLSearchParams(location.search).has("test");
 
 // The tiny number in the bottom left corner. Add 1 whenever the game changes.
-const VERSION = 9;
+const VERSION = 20;
 
 const CONTENT = {
   places: {

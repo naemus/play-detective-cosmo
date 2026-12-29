@@ -99,5 +99,6 @@
     clock: p(clock), "tell the time": p(clock),
     green: blob("#5ccc6a"), red: blob("#f0404e"), pink: blob("#ff8fc8")
   });
+  Art.draw = { p, head, isle, puff, line, lion }; // for more places in places.js
   Art.placeDrawings = ["earth", "moon", "mars", "saturn", "sun", ...Object.keys(places)];
 })();

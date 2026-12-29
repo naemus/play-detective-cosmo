@@ -496,9 +496,10 @@
 
   function askQuestions(stop) {
     const two = shuffle(stop.questions).slice(0, 2);
+    const pics = two.map(q => Art.answers(q.answers));
     const next = n => ask({
       ...two[n],
-      cards: two[n].answers.map(a => ({ label: a, pic: a.toLowerCase() })),
+      cards: two[n].answers.map((a, i) => ({ label: a, pic: pics[n][i] })),
       trail: n
     }, () => n === 0 ? next(1) : finishStop());
     next(0);
