@@ -8880,17 +8880,17 @@ const CLIPS = {
   ]
  },
  "Zib went to see the Taj Mahal.": {
-  "file": "af7e017949c5.mp3",
+  "file": "f99a50a22d31.mp3",
   "voice": "af_heart",
-  "seconds": 2.74,
+  "seconds": 2.82,
   "words": [
    0.0,
    0.55,
-   0.83,
+   0.82,
    1.0,
    1.25,
-   1.43,
-   1.98
+   1.42,
+   2.02
   ]
  },
  "Its name starts with I.": {
@@ -8933,16 +8933,16 @@ const CLIPS = {
   ]
  },
  "What color is the Taj Mahal?": {
-  "file": "c1417f11cf1f.mp3",
+  "file": "e4be804e602d.mp3",
   "voice": "af_heart",
-  "seconds": 2.73,
+  "seconds": 2.79,
   "words": [
    0.0,
    0.5,
    1.02,
    1.22,
    1.4,
-   1.95
+   1.97
   ]
  },
  "Snow is this color.": {
@@ -17988,9 +17988,9 @@ const CLIPS = {
   "seconds": 0.64
  },
  "word:mahal": {
-  "file": "dae67ad5c9f2.mp3",
+  "file": "4079c6640fcb.mp3",
   "voice": "af_heart",
-  "seconds": 0.85
+  "seconds": 0.91
  },
  "word:main": {
   "file": "36284d952ed0.mp3",
